@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#005B68">
+<script>document.documentElement.classList.add('js')</script>
+<title>Hot Springs & KC Road Trip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a family keepsake that feels custom-made: calm, warm, generous spacing, every control obvious.
+   IDEA: a road-trip travel journal + boarding pass: typewriter stamps for times, handwriting for memories.
+   PICTURE: a full-screen layered scene (sage ridges, spring steam, road, KC skyline in holiday lights) that drifts as you scroll; each day gets its own small scene.
+   COLOUR and TYPE: Deep Ocean field on Warm Ivory, Turquoise/Ocean Blue/Sea Glass support, Coral/Honey/Plum/Sage accents; Bebas Neue, Montserrat, Playfair italic, Caveat, Special Elite.
+   LAYOUT: phone-first column, boarding pass overlapping the hero, swipeable day panel, sticky tab bar + floating Near-me button. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F2E9,#0c2226);--card:light-dark(#ffffff,#12303441);--card:light-dark(#ffffff,#123135);--soft:light-dark(#eef4ef,#173b40);
+--ink:light-dark(#282828,#F7F2E9);--mute:light-dark(#625d55,#b2ccc9);--line:light-dark(#e6ddcd,#24484d);
+--ocean:#005B68;--teal:#16A6A6;--blue:#287EAA;--glass:#A8DAD5;--ivory:#F7F2E9;--char:#282828;
+--coral:#D98276;--honey:#D6A34D;--plum:#80647D;--sage:#92A58B;
+--accent:light-dark(#005B68,#A8DAD5);--warn:light-dark(#b0564a,#e79a8f);
+--shadow:0 1px 2px #0000000d,0 8px 24px light-dark(#005B6814,#00000040);--safe:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(88px + var(--safe))}
+h1,h2{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.92;margin:0;text-wrap:balance}
+h2{font-size:clamp(46px,11vw,64px)}
+h3{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:24px;line-height:1.1;margin:0;text-wrap:balance}
+.stamp,.eyebrow{font-family:'Special Elite',ui-monospace,monospace}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.eyebrow{font-size:14px;color:var(--accent);margin:0 0 8px;letter-spacing:.02em}
+.lead{color:var(--mute);margin:10px 0 0;max-width:36em}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:10px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:56px 0 24px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* HERO */
+.hero{position:relative;min-height:min(80svh,760px);background:linear-gradient(180deg,#00434d 0%,#005B68 38%,#287EAA 78%,#80647D 100%);color:var(--ivory);overflow:hidden;display:flex;flex-direction:column}
+.hero .wrap{position:relative;z-index:3;padding-top:calc(34px + env(safe-area-inset-top,0px));width:100%}
+.hero .eyebrow{color:var(--glass)}
+.hero h1{font-size:clamp(68px,21vw,128px);color:var(--ivory)}
+.hero h1 span{display:block;color:var(--glass);font-size:.62em;margin-top:6px}
+.hero .hand{font-size:clamp(26px,7vw,34px);color:var(--honey);margin:12px 0 0;transform:rotate(-2deg);display:inline-block}
+.scene{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:1}
+.scene svg{position:absolute;left:0;bottom:0;width:100%;height:100%;will-change:transform}
+.tw{animation:tw 2.6s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+.steam{animation:rise 6s ease-in-out infinite}@keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:.8}100%{transform:translateY(-30px);opacity:0}}
+.drive{animation:drive 14s linear infinite}@keyframes drive{0%{offset-distance:0%}100%{offset-distance:100%}}
+.scroll-hint{position:absolute;z-index:3;left:50%;bottom:120px;transform:translateX(-50%);font-size:13px;color:#F7F2E9cc;display:flex;flex-direction:column;align-items:center;gap:4px}
+
+/* BOARDING PASS */
+.pass{position:relative;z-index:5;margin-top:-104px;background:var(--card);border-radius:22px;box-shadow:0 20px 50px #00303a33,0 2px 6px #0002;overflow:hidden}
+.pass .top{background:var(--ocean);color:var(--ivory);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;font-family:'Special Elite',monospace;font-size:13px;letter-spacing:.06em}
+.pass .route{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr);align-items:center;gap:4px;padding:18px 20px 6px;text-align:center}
+.code{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,9.5vw,52px);line-height:.9;color:var(--ink)}
+.code small{display:block;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;color:var(--mute);letter-spacing:.02em;margin-top:4px}
+.plane{color:var(--teal);width:18px;height:18px}
+.pass .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 20px 18px}
+.pass .row div{font-size:14px;font-weight:600}.pass .row small{display:block;font-family:'Special Elite',monospace;font-size:11px;color:var(--mute);font-weight:400}
+.perf{position:relative;border-top:2px dashed var(--line);margin:0 18px}
+.perf:before,.perf:after{content:"";position:absolute;top:-14px;width:28px;height:28px;border-radius:50%;background:var(--bg)}
+.perf:before{left:-32px}.perf:after{right:-32px}
+.stub{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px 18px}
+.clock{display:flex;gap:10px}
+.clock div{text-align:center;min-width:44px}
+.clock b{display:block;font-family:'Bebas Neue',sans-serif;font-size:36px;font-weight:400;line-height:1;color:var(--ocean)}
+:root[data-theme=dark] .clock b{color:var(--glass)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .clock b{color:var(--glass)}}
+.clock small{font-family:'Special Elite',monospace;font-size:11px;color:var(--mute)}
+.bars{height:40px;flex:none;width:88px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px);opacity:.75;border-radius:2px}
+
+/* TODAY */
+.now{margin-top:18px;background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.now .big{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(28px,7vw,36px);line-height:1.08;margin:2px 0 6px}
+.mini{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.mini li{display:grid;grid-template-columns:auto 72px minmax(0,1fr);gap:12px;align-items:center}
+.mini .stamp{font-size:13px;color:var(--accent);white-space:nowrap}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px}
+.prog{position:relative;height:8px;border-radius:99px;background:var(--soft);margin:18px 0 6px}
+.prog i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--blue) 55%,var(--coral))}
+.prog em{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--card);border:3px solid var(--coral)}
+.progl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-family:'Special Elite',monospace}
+.alert{display:flex;gap:12px;align-items:flex-start;background:light-dark(#f9e6e1,#3b2725);border-radius:16px;padding:14px 16px;margin-top:12px;font-size:15px}
+.alert svg{width:22px;height:22px;flex:none;color:var(--warn);margin-top:1px}
+.alert b{color:var(--warn)}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border-radius:16px;padding:12px 4px;text-decoration:none;font-size:12px;font-weight:600;box-shadow:var(--shadow);min-height:76px}
+.quick svg{width:24px;height:24px;color:var(--teal)}
+
+/* DAYS */
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin:18px -2px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;border:0;background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:10px 12px 8px;min-width:76px;text-align:center;position:relative}
+.chip small{display:block;font-family:'Special Elite',monospace;font-size:12px;color:var(--mute)}
+.chip b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:26px;line-height:1}
+.chip svg{width:22px;height:22px;display:block;margin:2px auto 0}
+.chip.on{background:var(--ocean);color:var(--ivory)}.chip.on small{color:var(--glass)}
+.chip .td{position:absolute;top:-6px;right:-4px;background:var(--coral);color:#fff;font-size:10px;font-weight:700;border-radius:99px;padding:1px 6px}
+.panel{background:var(--card);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;touch-action:pan-y}
+.panel.slide-l{animation:sl .35s ease}.panel.slide-r{animation:sr .35s ease}
+@keyframes sl{from{opacity:0;transform:translateX(30px)}}@keyframes sr{from{opacity:0;transform:translateX(-30px)}}
+.dscene{position:relative;height:150px;overflow:hidden}
+.dscene svg{position:absolute;inset:0;width:100%;height:100%}
+.dscene .lbl{position:absolute;left:18px;bottom:12px;right:18px;color:var(--ivory);text-shadow:0 1px 8px #0006;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.dscene .lbl .stamp{font-size:13px;opacity:.9}
+.dscene .lbl b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:44px;line-height:.85;display:block}
+.dscene .wx{text-align:right;font-size:13px;line-height:1.25}
+.dscene .wx strong{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:34px;display:block;line-height:1}
+.dnav{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.dnav button{width:36px;height:36px;border-radius:50%;border:0;background:#F7F2E933;color:#fff;backdrop-filter:blur(6px);font-size:20px;line-height:1}
+.dbody{padding:18px 18px 8px}
+.dbody h3{margin-bottom:10px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.meta span{font-family:'Special Elite',monospace;font-size:12px;border:1.5px dashed var(--line);border-radius:6px;padding:3px 9px;color:var(--mute)}
+
+.pick{border:2px solid var(--line);background:var(--bg);border-radius:18px;padding:12px;text-align:left;position:relative}
+.pick b{display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:17px;line-height:1.15}
+.pick small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.pick .em{font-size:0;height:44px;margin-bottom:8px;border-radius:10px}
+.pick.on{border-color:var(--teal);background:light-dark(#e8f6f4,#14404399)}
+.pick.on:after{content:"✓";position:absolute;top:8px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:14px;display:grid;place-items:center;font-weight:700}
+.stops{list-style:none;margin:0;padding:0;position:relative}
+.stops:before{content:"";position:absolute;left:19px;top:24px;bottom:30px;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 11px)}
+.st{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding-bottom:12px}
+.st .ic{position:relative;z-index:1;box-shadow:0 0 0 5px var(--card)}
+.st.done .ic{opacity:.45}
+.sc{background:var(--bg);border-radius:16px;overflow:hidden;border:1px solid transparent;transition:border-color .2s}
+.st.open .sc{border-color:var(--line)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:10px 12px;min-height:56px}
+.sh .stamp{font-size:12px;color:var(--accent);display:block}
+.sh b{font-size:15px;line-height:1.3;display:block}
+.st.done .sh b{text-decoration:line-through;color:var(--mute)}
+.chev{width:20px;height:20px;color:var(--mute);transition:transform .25s}
+.st.open .chev{transform:rotate(180deg)}
+.now-b{display:inline-block;background:var(--coral);color:#fff;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:2px;letter-spacing:.04em}
+.sd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.st.open .sd{grid-template-rows:1fr}
+.sd>div{overflow:hidden}
+.sd .in{padding:0 12px 14px}
+.sd p{margin:0;color:var(--mute);font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:12px;font-weight:600;border-radius:7px;padding:3px 9px;background:light-dark(#dcefec,#1c4a4f);color:light-dark(#005B68,#A8DAD5)}
+.tag.w{background:light-dark(#f6ddd8,#4a2b29);color:var(--warn)}
+.fact{margin-top:12px;background:light-dark(#fdf6e6,#2c2a1f);border-left:4px solid var(--honey);border-radius:4px 12px 12px 4px;padding:8px 12px}
+.fact .hand{font-size:20px;color:light-dark(#a0721f,#e2bb72);display:block;line-height:1}
+.fact span:last-child{font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);text-decoration:none;font-weight:600;font-size:14px}
+.btn svg{width:17px;height:17px}
+.btn.pri{background:var(--ocean);border-color:var(--ocean);color:var(--ivory)}
+.btn.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.swipe-hint{text-align:center;font-size:12px;color:var(--mute);font-family:'Special Elite',monospace;padding:6px 0 14px}
+.dayph{display:flex;gap:10px;overflow-x:auto;padding:4px 18px 18px;margin:0 -18px}
+.dayph button{flex:none;border:0;padding:6px 6px 22px;background:#fff;box-shadow:var(--shadow);border-radius:3px;transform:rotate(var(--r,0deg))}
+.dayph img{width:92px;height:92px;object-fit:cover;display:block}
+
+/* EXTRA */
+.opt-b,.must-b{display:inline-block;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:2px;letter-spacing:.04em}
+.opt-b{background:var(--soft);color:var(--mute)}.must-b{background:var(--ocean);color:var(--ivory)}
+.tip{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:14px;margin:0 0 14px;color:var(--ink)}
+.picker{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -18px 16px;padding:2px 18px 6px;scrollbar-width:none}
+.picker::-webkit-scrollbar{display:none}.picker .pick{flex:0 0 min(46%,190px);scroll-snap-align:start}
+.anniv{position:relative;overflow:hidden;margin-top:14px;border-radius:22px;padding:20px;background:linear-gradient(135deg,#D98276,#80647D);color:var(--ivory);box-shadow:var(--shadow)}
+.anniv .hand{font-size:30px;line-height:1.05;display:block}
+.anniv .yrs{font-family:'Bebas Neue',sans-serif;font-size:88px;line-height:.8;float:right;margin:-4px 0 0 12px;color:#F7F2E9;opacity:.95}
+.anniv p{margin:8px 0 0;font-size:14px;color:#fbe9e6}
+.anniv button{margin-top:12px;border:0;border-radius:12px;background:#F7F2E9;color:#80647D;font-weight:700;padding:10px 16px;min-height:44px;display:inline-flex;gap:8px;align-items:center}
+.anniv button svg{width:18px;height:18px}
+.heartfx{position:fixed;pointer-events:none;z-index:90;font-size:22px;color:#D98276;animation:hf 1.6s ease-out forwards}
+@keyframes hf{to{transform:translate(var(--dx),-240px) scale(1.4);opacity:0}}
+.wxt{margin-top:14px;background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.wxt h3{font-size:22px}
+.wxg{display:grid;grid-template-columns:78px repeat(5,minmax(0,1fr));gap:6px 4px;margin-top:12px;align-items:center;text-align:center}
+.wxg .hd{font-family:'Special Elite',monospace;font-size:12px;color:var(--mute)}
+.wxg .cty{text-align:left;font-weight:700;font-size:13px;line-height:1.2}
+.wxg .cty small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+.wxc{border-radius:12px;padding:6px 2px;background:var(--bg);font-size:12px;line-height:1.2}
+.wxc b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:20px}
+.wxc.here{outline:2px solid var(--teal)}
+.wxc.bad{background:light-dark(#f9e6e1,#3b2725)}
+.wxnote{font-size:13px;color:var(--mute);margin:12px 0 0}
+.pp{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.pp li{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px;align-items:center}
+.pp b{font-family:'Playfair Display',serif;font-style:italic;font-size:19px;line-height:1.15;display:block}
+.pp small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.pp .when{font-family:'Special Elite',monospace;font-size:12px;color:var(--accent)}
+.seal{width:84px;height:84px;border-radius:50%;border:3px dashed var(--line);background:none;display:grid;place-items:center;font-family:'Special Elite',monospace;font-size:11px;color:var(--mute);text-align:center;line-height:1.2;padding:6px}
+.seal.on{border:3px double var(--ocean);color:var(--ocean);transform:rotate(-10deg);animation:stampin .3s ease;background:light-dark(#e8f4f2,#173b40)}
+:root[data-theme=dark] .seal.on{color:var(--glass);border-color:var(--glass)}
+.ppbar{display:flex;align-items:center;gap:12px;margin-top:14px;font-family:'Special Elite',monospace;color:var(--mute);font-size:13px}
+.ppbar i{flex:1;height:8px;border-radius:9px;background:var(--soft);position:relative;overflow:hidden}
+.ppbar i em{position:absolute;inset:0 auto 0 0;background:var(--teal);border-radius:9px}
+
+.who{display:inline-flex;gap:3px;margin-left:6px;vertical-align:1px}
+.who i{font-style:normal;font-family:Montserrat,sans-serif;font-size:9.5px;font-weight:700;color:#fff;border-radius:99px;padding:1px 6px;letter-spacing:.02em}
+.wf{display:flex;gap:6px;overflow-x:auto;margin:4px 0 0;padding:4px 0 6px;scrollbar-width:none}
+.wf button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;min-height:38px;font-weight:600;font-size:13px;display:flex;gap:6px;align-items:center}
+.wf button span{width:10px;height:10px;border-radius:50%}
+.wf button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.st.dim{opacity:.35}
+.ppl{display:grid;gap:14px;margin-top:18px}
+.person{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.person .ph2{display:flex;gap:14px;align-items:center;padding:16px 18px;color:#fff}
+.person .av{width:52px;height:52px;border-radius:50%;background:#F7F2E933;display:grid;place-items:center;flex:none}
+.person .av svg{width:28px;height:28px}
+.person .ph2 b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:34px;line-height:.9;display:block}
+.person .ph2 small{font-family:Caveat,cursive;font-size:21px;font-weight:700;opacity:.95}
+.person ul{list-style:none;margin:0;padding:6px 18px 14px}
+.person li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.person li:first-child{border-top:0}
+.person li b{font-size:15px;display:block;line-height:1.3}.person li small{color:var(--mute);font-size:13px}
+.person li .stamp{font-size:12px;color:var(--accent)}
+.person .go{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;min-height:36px;white-space:nowrap}
+
+/* NO-JS FALLBACK */
+html:not(.js) .needs-js{display:none!important}
+html:not(.js) .reveal{opacity:1;transform:none}
+.js #static{display:none}
+#static .sd2{background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin:14px 0;overflow:hidden}
+#static .sh2{background:var(--ocean);color:var(--ivory);padding:14px 18px}
+#static .sh2 b{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:30px;display:block;line-height:1}
+#static .sh2 span{font-size:14px;color:var(--glass)}
+#static .sb2{padding:6px 18px 14px}
+#static .s2{padding:10px 0;border-top:1px solid var(--line)}
+#static .s2:first-child{border-top:0}
+#static .s2 .stamp{font-size:13px;color:var(--accent)}
+#static .s2 b{display:block}
+#static .s2 p{margin:4px 0 0;color:var(--mute);font-size:14px}
+#static .s2 a{font-size:13px;font-weight:600;color:var(--blue)}
+#static h4{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;margin:14px 0 2px}
+#static table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+#static td,#static th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+
+/* MAP */
+.mapband{background:var(--ocean);color:var(--ivory);margin-top:40px}
+.mapband .eyebrow{color:var(--glass)}.mapband .lead{color:#cfe8e4}
+.map{margin-top:18px;background:#00464f;border-radius:24px;overflow:hidden;position:relative}
+.map svg{display:block;width:100%;height:auto}
+.ctl{display:flex;gap:12px;align-items:center;margin-top:16px}
+.ctl button{width:48px;height:48px;border-radius:50%;border:0;background:var(--honey);color:var(--char);flex:none;display:grid;place-items:center}
+.ctl button svg{width:20px;height:20px}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--honey) var(--p,0%),#F7F2E933 var(--p,0%));outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--ivory);border:4px solid var(--coral);box-shadow:0 2px 8px #0005}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ivory);border:4px solid var(--coral)}
+.ticks{display:flex;justify-content:space-between;font-family:'Special Elite',monospace;font-size:11px;color:var(--glass);margin:8px -2px 0 56px}
+.legcard{margin-top:16px;background:#F7F2E914;border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:end}
+.legcard .stamp{font-size:12px;color:var(--glass)}
+.legcard b{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;line-height:1.15;display:block}
+.legcard .n{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--honey);text-align:right;line-height:1;white-space:nowrap}
+.legcard p{grid-column:1/-1;margin:0;color:#cfe8e4;font-size:14px}
+
+/* BINGO */
+.bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.cell{aspect-ratio:1;border:0;border-radius:14px;background:var(--card);box-shadow:var(--shadow);font-size:12.5px;font-weight:600;line-height:1.2;padding:6px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center}
+.cell.on{background:var(--soft)}
+.cell.on:after{content:"";position:absolute;inset:5%;border-radius:50%;border:3px solid var(--coral);opacity:.6;transform:rotate(-8deg);animation:stampin .25s ease}
+@keyframes stampin{from{transform:scale(1.6) rotate(-8deg);opacity:0}}
+.cell.free{background:var(--ocean);color:var(--ivory);font-family:'Bebas Neue',sans-serif;font-size:22px;font-weight:400}
+.bbar{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.win{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--coral);line-height:1}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
+
+/* PHOTOS */
+.filt{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin-top:16px;scrollbar-width:none}
+.filt button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px}
+.filt button.on{background:var(--ocean);color:var(--ivory);border-color:var(--ocean)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;margin-top:10px;padding:6px}
+.pola{border:0;background:#fff;padding:8px 8px 34px;border-radius:3px;box-shadow:0 2px 4px #0001,0 10px 24px #0000001f;transform:rotate(var(--r,0deg));position:relative;transition:transform .25s;color:#282828}
+.pola:hover,.pola:focus-visible{transform:rotate(0) scale(1.03)}
+.pola img,.pola .ph{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:1px}
+.pola .ph{background:linear-gradient(160deg,var(--glass),var(--blue) 60%,var(--ocean))}
+.pola span{position:absolute;left:6px;right:6px;bottom:4px;font-family:Caveat,cursive;font-weight:700;font-size:19px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pola:before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-left:-28px;background:#A8DAD5aa;transform:rotate(-3deg)}
+.how{background:var(--card);box-shadow:var(--shadow);border-radius:20px;padding:18px 20px;margin-top:22px}
+.how ol{margin:10px 0 0;padding-left:22px}.how li{margin:6px 0}
+.lb{position:fixed;inset:0;background:#0d1d20f2;z-index:70;display:none;flex-direction:column}
+.lb.open{display:flex}
+.lbs{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lbs::-webkit-scrollbar{display:none}
+.lbs figure{flex:none;width:100%;margin:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 14px 24px}
+.lbs img{max-width:100%;max-height:70vh;border-radius:6px;object-fit:contain;box-shadow:0 10px 40px #0008}
+.lbs figcaption{color:var(--ivory);margin-top:14px;text-align:center;font-family:Caveat,cursive;font-size:28px;font-weight:700;line-height:1.15}
+.lbs figcaption small{display:block;font-family:'Special Elite',monospace;font-size:13px;color:var(--glass);font-weight:400}
+.lbbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px}
+.lbbar button{width:46px;height:46px;border-radius:50%;border:0;background:#F7F2E926;color:#fff;font-size:24px}
+
+/* INFO */
+.cards{display:grid;gap:14px;margin-top:18px}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.card h3{margin-bottom:12px}
+.ticket{padding:0;overflow:hidden}
+.ticket .th{background:var(--sage);color:#fff;padding:16px 20px}
+.ticket .th h3{color:#fff;margin:0}
+.ticket .th .stamp{font-size:12px;opacity:.9}
+.ticket .tb{padding:16px 20px 20px}
+.ticket.kc .th{background:var(--plum)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;font-size:15px;margin:0}
+.kv dt{color:var(--mute);font-family:'Special Elite',monospace;font-size:13px;padding-top:2px}.kv dd{margin:0;font-weight:600}
+.ring{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.ring svg{width:56px;height:56px;flex:none}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{border-top:1px solid var(--line)}
+.todo label{display:flex;gap:12px;padding:12px 0;cursor:pointer;align-items:flex-start}
+.todo input{width:24px;height:24px;accent-color:var(--teal);flex:none;margin:1px 0 0}
+.todo small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.todo input:checked+span{text-decoration:line-through;color:var(--mute)}
+details.card summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+details.card summary::-webkit-details-marker{display:none}
+details.card[open] .chev{transform:rotate(180deg)}
+.fine{font-size:13px;color:var(--mute);margin-top:22px}
+footer{text-align:center;padding:30px 0 10px;color:var(--mute)}
+footer .hand{font-size:26px;color:var(--accent);display:block}
+
+/* FAB + SHEET + TABS */
+.fab{position:fixed;right:16px;bottom:calc(84px + var(--safe));z-index:45;border:0;border-radius:99px;background:var(--coral);color:#fff;padding:12px 16px;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 22px #d9827666}
+.fab svg{width:18px;height:18px}
+.sheet{position:fixed;inset:0;z-index:60;display:none}
+.sheet.open{display:block}
+.sheet .bd{position:absolute;inset:0;background:#0006}
+.sheet .sb{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:24px 24px 0 0;padding:10px 20px calc(24px + var(--safe));animation:up .25s ease}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.sheet .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.sheet .grid a{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:14px 6px;text-decoration:none;font-weight:600;font-size:13px;box-shadow:var(--shadow)}
+.sheet .grid svg{width:26px;height:26px;color:var(--teal)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:light-dark(#F7F2E9eb,#0c2226eb);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 8px calc(6px + var(--safe))}
+nav.tabs div{display:flex;max-width:560px;margin:0 auto}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;font-size:11.5px;font-weight:600;color:var(--mute);padding:6px 0;min-height:54px;border-radius:14px;position:relative}
+nav.tabs a svg{width:24px;height:24px}
+nav.tabs a.on{color:var(--accent)}
+nav.tabs a.on:before{content:"";position:absolute;top:-7px;width:28px;height:3px;border-radius:3px;background:var(--teal)}
+@media(min-width:900px){.band{padding:80px 0 30px}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Dec 2 – 7, 2026 · a family road trip</p>
+    <h1>Hot Springs<span>&amp; Kansas City</span></h1>
+    <p class="hand">Mom, Dad, Brayden &amp; me</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" data-depth=".08">
+      <defs><radialGradient id="mn"><stop offset="0" stop-color="#F7F2E9"/><stop offset="1" stop-color="#ecd9ab"/></radialGradient></defs>
+      <circle cx="470" cy="120" r="26" fill="url(#mn)"/><circle cx="470" cy="120" r="46" fill="#F7F2E9" opacity=".08"/>
+      <g fill="#F7F2E9"><circle cx="80" cy="40" r="1.6" class="tw"/><circle cx="210" cy="90" r="1.2"/><circle cx="330" cy="30" r="1.5" class="tw" style="animation-delay:.9s"/><circle cx="470" cy="60" r="1.2"/><circle cx="720" cy="120" r="1.5" class="tw" style="animation-delay:1.6s"/><circle cx="760" cy="30" r="1.2"/></g>
+    </svg>
+    <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" data-depth=".18">
+      <g fill="#4a3a48">
+        <rect x="548" y="226" width="30" height="120"/><rect x="582" y="190" width="26" height="160"/><rect x="612" y="160" width="34" height="190"/><polygon points="612,160 629,128 646,160"/>
+        <rect x="650" y="206" width="26" height="140"/><rect x="680" y="180" width="22" height="170"/><rect x="707" y="136" width="13" height="214"/><rect x="703" y="130" width="21" height="9"/><rect x="724" y="212" width="30" height="140"/><rect x="758" y="236" width="44" height="110"/>
+      </g>
+      <g fill="#D6A34D"><rect x="590" y="206" width="3" height="5"/><rect x="598" y="232" width="3" height="5" class="tw"/><rect x="620" y="180" width="3" height="5"/><rect x="634" y="214" width="3" height="5" class="tw" style="animation-delay:1s"/><rect x="658" y="226" width="3" height="5"/><rect x="688" y="200" width="3" height="5"/><rect x="732" y="230" width="3" height="5" class="tw" style="animation-delay:.4s"/><rect x="770" y="250" width="3" height="5"/></g>
+      <path d="M0 250 Q70 180 150 220 T300 205 T430 240 T560 228 L560 420 L0 420Z" fill="#92A58B"/>
+      <g fill="#6f8669"><path id="pn" d="M0 0 L10 -30 L20 0Z"/><use href="#pn" x="40" y="250"/><use href="#pn" x="62" y="258"/><use href="#pn" x="250" y="236"/><use href="#pn" x="380" y="250"/><use href="#pn" x="400" y="258"/></g>
+    </svg>
+    <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" data-depth=".32">
+      <path d="M0 300 Q110 245 220 280 T430 276 T640 292 T800 286 L800 420 L0 420Z" fill="#16A6A6"/>
+      <path d="M0 330 Q150 296 300 318 T600 322 T800 316 L800 420 L0 420Z" fill="#0e8484"/>
+      <g transform="translate(150 254)"><rect x="0" y="12" width="84" height="30" fill="#F7F2E9"/><rect x="-6" y="5" width="96" height="9" fill="#D98276"/><rect x="34" y="-10" width="16" height="16" fill="#D98276"/>
+        <g fill="#80647D"><rect x="10" y="20" width="8" height="16"/><rect x="28" y="20" width="8" height="16"/><rect x="48" y="20" width="8" height="16"/><rect x="66" y="20" width="8" height="16"/></g></g>
+      <g fill="none" stroke="#F7F2E9" stroke-width="4" stroke-linecap="round" opacity=".7">
+        <path class="steam" d="M136 290 q-7 -12 0 -24 q7 -12 0 -24"/><path class="steam" style="animation-delay:2s" d="M250 290 q-7 -12 0 -24 q7 -12 0 -24"/><path class="steam" style="animation-delay:4s" d="M192 240 q-7 -12 0 -24 q7 -12 0 -24"/></g>
+    </svg>
+    <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" data-depth=".45">
+      <path id="road" d="M-20 430 C140 360 300 400 420 352 S600 330 820 340" fill="none" stroke="#282828" stroke-width="30" stroke-linecap="round"/>
+      <path d="M-20 430 C140 360 300 400 420 352 S600 330 820 340" fill="none" stroke="#D6A34D" stroke-width="2.5" stroke-dasharray="14 14"/>
+      <path d="M520 342 Q600 368 680 344 T820 340" fill="none" stroke="#282828" stroke-width="1.5"/>
+      <g><circle cx="540" cy="350" r="4" fill="#D98276" class="tw"/><circle cx="566" cy="357" r="4" fill="#D6A34D"/><circle cx="592" cy="360" r="4" fill="#A8DAD5" class="tw" style="animation-delay:.6s"/><circle cx="618" cy="359" r="4" fill="#D6A34D"/><circle cx="646" cy="354" r="4" fill="#D98276" class="tw" style="animation-delay:1.2s"/><circle cx="700" cy="342" r="4" fill="#A8DAD5"/><circle cx="730" cy="345" r="4" fill="#D6A34D" class="tw" style="animation-delay:.3s"/><circle cx="760" cy="349" r="4" fill="#D98276"/><circle cx="790" cy="347" r="4" fill="#D6A34D" class="tw" style="animation-delay:1.8s"/></g>
+      <g class="drive" style="offset-path:path('M-20 430 C140 360 300 400 420 352 S600 330 820 340');offset-rotate:auto">
+        <g transform="translate(-26 -22)"><rect x="0" y="6" width="52" height="16" rx="6" fill="#D98276"/><path d="M10 7 L17 -4 H36 L44 7Z" fill="#D98276"/><path d="M18 5 L21 -1 H27 V5Z M29 5 V-1 H34 L38 5Z" fill="#A8DAD5"/><circle cx="12" cy="23" r="5.5" fill="#282828"/><circle cx="40" cy="23" r="5.5" fill="#282828"/></g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section id="today">
+  <div class="wrap">
+    <div class="pass reveal in" aria-label="Trip pass">
+      <div class="top"><span>FAMILY ROAD TRIP · 2026</span><span>PASSENGERS 4</span></div>
+      <div class="route">
+        <div class="code">TOM<small>Tomball</small></div>
+        <svg class="plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h15M13 6l6 6-6 6"/></svg>
+        <div class="code">HSP<small>Hot Springs</small></div>
+        <svg class="plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h15M13 6l6 6-6 6"/></svg>
+        <div class="code">MKC<small>Kansas City</small></div>
+      </div>
+      <div class="row">
+        <div><small>DEPART</small>Dec 2</div><div><small>BOARDING</small>11:00 AM</div><div><small>NIGHTS</small>5</div><div><small>MILES</small>~1,550</div>
+      </div>
+      <div class="perf"></div>
+      <div class="stub needs-js"><div id="clock"></div><div class="bars" aria-hidden="true"></div></div>
+    </div>
+
+    <div class="now reveal needs-js" id="now"></div>
+    <div id="alerts"></div>
+    <div id="anniv" class="needs-js"></div>
+    <div class="wxt reveal needs-js" id="wxt"></div>
+    <div id="static"><div class="anniv" style="margin-top:14px"><span class="yrs">53</span><span class="hand">Happy anniversary, Mom &amp; Dad!</span><p>Sunday, December 6 is their 53rd wedding anniversary: 19,358 days of marriage.</p></div><div class="card" style="margin-top:14px"><h3>Weather outlook (as of Dec 1)</h3><table><tr><th></th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr><tr><td><b>Hot Springs</b></td><td>68°/45°<br><span style="color:var(--mute)">Sunny</span></td><td>62°/56°<br><span style="color:var(--mute)">Storms PM</span></td><td>73°/48°<br><span style="color:var(--mute)">Cloudy</span></td><td>71°/61°<br><span style="color:var(--mute)">Partly sunny</span></td><td>72°/46°<br><span style="color:var(--mute)">Rain likely</span></td></tr><tr><td><b>Kansas City</b></td><td>63°/53°<br><span style="color:var(--mute)">Partly sunny</span></td><td>57°/53°<br><span style="color:var(--mute)">Rain</span></td><td>62°/46°<br><span style="color:var(--mute)">AM shower</span></td><td>59°/50°<br><span style="color:var(--mute)">Late rain</span></td><td>54°/32°<br><span style="color:var(--mute)">Drizzle</span></td></tr></table><p class="wxnote">The National Weather Service flagged Thursday’s Arkansas storms as possibly strong to severe.</p></div><h2 style="margin-top:34px">The plan</h2><div class="sd2"><div class="sh2"><b>Wed Dec 2 · Tomball to Hot Springs</b><span>Road day · 68°/45° Sunny</span></div><div class="sb2"><div class="s2"><span class="stamp">11:00 AM</span><b>Leave home</b><p>Top off the tank before leaving. Wheels up between 11 and noon.</p></div><div class="s2"><span class="stamp">1:15 PM</span><b>Stone Fort Museum · Nacogdoches</b><p>Small, free history museum. Usually open Tue–Sat 9–5; plan 45–60 minutes and call ahead to confirm holiday hours.</p><a href="https://www.google.com/maps/search/?api=1&query=Stone%20Fort%20Museum%2C%20Nacogdoches%2C%20TX">Map &amp; photos ›</a> · <span style="font-size:13px">(936) 468-2408</span></div><div class="s2"><span class="stamp">4:15 PM</span><b>State Line photo · Texarkana <span style="font-weight:500;color:var(--mute);font-size:13px">(Brooke)</span></b><p>Free photo stop at 500 N State Line Ave, with parking, food and fuel nearby. Last gas and restroom stop before Hot Springs.</p><a href="https://www.google.com/maps/search/?api=1&query=500%20N%20State%20Line%20Ave%2C%20Texarkana">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">6:30 PM</span><b>Check in · Candlewood Suites</b><p>3404 Central Ave. Check-in from 3 PM; expect to arrive between 6:30 and 8:30.</p><a href="https://www.google.com/maps/search/?api=1&query=Candlewood%20Suites%20Hot%20Springs%2C%203404%20Central%20Ave%2C%20Hot%20Springs%2C%20AR">Map &amp; photos ›</a> · <span style="font-size:13px">(501) 624-4000</span></div></div></div><div class="sd2"><div class="sh2"><b>Thu Dec 3 · Bathhouse Row morning</b><span>Hot Springs · 62°/56° Storms after noon</span></div><div class="sb2"><p class="alert" style="display:block">⚠ The National Weather Service says Thursday’s storms in Arkansas could be strong to severe. Do outdoor things before noon, check alerts in the morning, and skip overlooks during lightning or heavy rain.</p><div class="s2"><span class="stamp">7:30 AM · optional</span><b>Dad’s morning walk · Hot Springs Creek Greenway <span style="font-weight:500;color:var(--mute);font-size:13px">(Dad)</span></b><p>A paved, off-road path that follows Hot Springs Creek from downtown toward the south side, past a sculpture garden and wooden creek bridges. Quiet early, before the storms. Walk out and back as far as feels good.</p><a href="https://www.google.com/maps/search/?api=1&query=Hot%20Springs%20Creek%20Greenway%20Trail%2C%20Hot%20Springs%2C%20AR">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">9:00 AM · MUST DO</span><b>Hot Springs National Park · Fordyce Bathhouse</b><p>Brooke’s must-do. The park visitor center and bathhouse museum at 369 Central Ave, open 9–5. Three passport stamps are on the front porch during open hours: the park cancellation, a bathtub and the Fordyce building. Rangers give short free talks inside; ask for today’s times.</p><a href="https://www.google.com/maps/search/?api=1&query=Fordyce%20Bathhouse%20Visitor%20Center%2C%20369%20Central%20Ave%2C%20Hot%20Springs%2C%20AR">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">10:00 AM</span><b>Bathhouse Row Emporium · Lamar Bathhouse <span style="font-weight:500;color:var(--mute);font-size:13px">(Mom)</span></b><p>The official park store, inside the 1923 Lamar Bathhouse at 515 Central Ave. It’s been known for coffee and hot chocolate made with the thermal spring water.</p><a href="https://www.google.com/maps/search/?api=1&query=Lamar%20Bathhouse%2C%20515%20Central%20Ave%2C%20Hot%20Springs%2C%20AR">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">10:30 AM</span><b>Walk Bathhouse Row <span style="font-weight:500;color:var(--mute);font-size:13px">(Brooke)</span></b><p>Stroll the row of historic bathhouses along Central Ave and look for the steaming spring fountains.</p><a href="https://www.google.com/maps/search/?api=1&query=Bathhouse%20Row%2C%20Hot%20Springs%2C%20AR">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">11:00 AM</span><b>Grand Promenade <span style="font-weight:500;color:var(--mute);font-size:13px">(Dad)</span></b><p>Easy brick walkway just behind Bathhouse Row. Finish before the weather turns.</p><a href="https://www.google.com/maps/search/?api=1&query=Grand%20Promenade%2C%20Hot%20Springs%2C%20AR">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">11:45 AM · optional</span><b>Downtown Record &amp; CD Emporium <span style="font-weight:500;color:var(--mute);font-size:13px">(Brayden)</span></b><p>Vintage vinyl in every genre (rock, jazz, R&amp;B, country, soundtracks) in the shops underneath the historic Arlington Hotel, steps from Bathhouse Row. Indoors, so it works in the rain. Check hours before going.</p><a href="https://www.google.com/maps/search/?api=1&query=Downtown%20Record%20%26%20CD%20Emporium%2C%20Arlington%20Hotel%2C%20Central%20Ave%2C%20Hot%20Springs%2C%20AR">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">1:00 PM · optional</span><b>Gangster Museum of America <span style="font-weight:500;color:var(--mute);font-size:13px">(Brayden, Dad)</span></b><p>Indoor, guided tours of the 1920s–40s, when Al Capone, Lucky Luciano and other mobsters vacationed here. A good storm-day plan, right across from Bathhouse Row at 510 Central Ave. Tours run about an hour; call ahead for times.</p><a href="https://www.google.com/maps/search/?api=1&query=Gangster%20Museum%20of%20America%2C%20510%20Central%20Ave%2C%20Hot%20Springs%2C%20AR">Map &amp; photos ›</a> · <span style="font-size:13px">(501) 318-1717</span></div><div class="s2"><span class="stamp">Afternoon</span><b>Rest up if storms roll in</b><p>Back to the hotel if the weather turns. Good time to sort photos.</p></div></div></div><div class="sd2"><div class="sh2"><b>Fri Dec 4 · Slow day, bright night</b><span>Hot Springs · 73°/48° Mostly cloudy</span></div><div class="sb2"><p class="alert" style="display:block">⚠ Friday night isn’t booked yet. The current stay ends Friday at noon, so call Candlewood to add a night.</p><div class="s2"><span class="stamp">7:30 AM · optional</span><b>Dad’s morning walk · Greenway or Grand Promenade <span style="font-weight:500;color:var(--mute);font-size:13px">(Dad)</span></b><p>Same creekside Greenway, or the brick Grand Promenade behind Bathhouse Row, which is empty this early.</p><a href="https://www.google.com/maps/search/?api=1&query=Grand%20Promenade%2C%20Hot%20Springs%2C%20AR">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">9:30 AM</span><b>Hot Springs Mountain Drive &amp; Tower <span style="font-weight:500;color:var(--mute);font-size:13px">(Brooke, Dad)</span></b><p>Winding drive above downtown to the 216-ft Mountain Tower. Ride the elevator to the open-air deck for a 360° view of the Ouachita Mountains. Best on a clear morning. Adults $10, 55+ $8.</p><a href="https://www.google.com/maps/search/?api=1&query=Hot%20Springs%20Mountain%20Tower%2C%20401%20Hot%20Springs%20Mountain%20Dr%2C%20Hot%20Springs%2C%20AR">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">Midday</span><b>Lunch &amp; downtown time</b><p>Easy lunch and browsing on Central Ave, or a museum if anyone wants to be indoors.</p></div><div class="s2"><span class="stamp">5:00 PM</span><b>Downtown Gallery Walk <span style="font-weight:500;color:var(--mute);font-size:13px">(Mom)</span></b><p>Lucky timing: Dec 4 is the first Friday, when downtown galleries open their new shows from 5 to 9 PM. Free. Stroll Central Ave for an hour before Garvan.</p><a href="https://www.google.com/maps/search/?api=1&query=Central%20Ave%20galleries%2C%20downtown%20Hot%20Springs%2C%20AR">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">6:45 PM</span><b>Garvan Gardens Holiday Lights <span style="font-weight:500;color:var(--mute);font-size:13px">(Brooke, Mom)</span></b><p>5–9 PM with timed tickets, so book a later slot (around 7) to fit the Gallery Walk first. It closes for lightning or snow (with refunds) but stays open in rain.</p><a href="https://www.google.com/maps/search/?api=1&query=Garvan%20Woodland%20Gardens%2C%20550%20Arkridge%20Rd%2C%20Hot%20Springs%2C%20AR">Map &amp; photos ›</a></div></div></div><div class="sd2"><div class="sh2"><b>Sat Dec 5 · Up to Kansas City, two park stamps on the way</b><span>Road day · 59°/50° KC: rain late</span></div><div class="sb2"><p class="tip">Lots of good stops today. Pick what fits; anything marked Optional can be skipped if we’re running late.</p><div class="s2"><span class="stamp">8:00 AM</span><b>Check out &amp; roll</b><p>Early start so we have time for stops. North toward Fort Smith, then up I-49.</p></div><div class="s2"><span class="stamp">Detour? · optional</span><b>Museum of Automobiles · Petit Jean Mountain <span style="font-weight:500;color:var(--mute);font-size:13px">(Mom, Dad)</span></b><p>Over 50 restored vehicles from 1904 to 1981, including an antique racer, in a building on Petit Jean Mountain near Morrilton. A treat for a classic-truck restorer and a race fan. It’s a detour of roughly an hour off the direct route, so it likely means skipping Crystal Bridges. Adults $10, seniors $9.</p><a href="https://www.google.com/maps/search/?api=1&query=Museum%20of%20Automobiles%2C%208%20Jones%20Ln%2C%20Morrilton%2C%20AR">Map &amp; photos ›</a> · <span style="font-size:13px">(501) 727-5427</span></div><div class="s2"><span class="stamp">10:30 AM · optional</span><b>Fort Smith National Historic Site <span style="font-weight:500;color:var(--mute);font-size:13px">(Brooke, Brayden)</span></b><p>Frontier fort, Judge Parker’s courtroom and the old jail, right by the Arkansas River. Winter hours are Tuesday–Saturday 9–5, so Saturday works. Most people spend at least 45 minutes; it’s free.</p><a href="https://www.google.com/maps/search/?api=1&query=Fort%20Smith%20National%20Historic%20Site%2C%20301%20Parker%20Ave%2C%20Fort%20Smith%2C%20AR">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">12:30 PM</span><b>Lunch in Bentonville</b><p>Roughly halfway. Stretch, eat, refuel.</p><a href="https://www.google.com/maps/search/?api=1&query=Downtown%20Bentonville%2C%20AR">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">1:00 PM · optional</span><b>Block Street Records · Bentonville <span style="font-weight:500;color:var(--mute);font-size:13px">(Brayden)</span></b><p>The Bentonville shop of a beloved Northwest Arkansas indie record store: new and vintage vinyl, cassettes and posters. Listed open around 11–7; a quick crate-dig while the others finish lunch. The original store is off the Fayetteville square if we stop there instead.</p><a href="https://www.google.com/maps/search/?api=1&query=Block%20Street%20Records%20Bentonville%2C%20AR">Map &amp; photos ›</a> · <span style="font-size:13px">(479) 966-6232</span></div><div class="s2"><span class="stamp">1:15 PM · optional</span><b>Crystal Bridges Museum of American Art <span style="font-weight:500;color:var(--mute);font-size:13px">(Mom, Brooke)</span></b><p>World-class American art in glass pavilions over a creek in the Ozark woods. General admission is free; open Saturday 10–6. Even a quick 45-minute loop is worth it.</p><a href="https://www.google.com/maps/search/?api=1&query=Crystal%20Bridges%20Museum%20of%20American%20Art%2C%20600%20Museum%20Way%2C%20Bentonville%2C%20AR">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">3:00 PM · optional</span><b>George Washington Carver National Monument <span style="font-weight:500;color:var(--mute);font-size:13px">(Brooke)</span></b><p>Carver’s birthplace farm near Diamond, MO. Free, open daily 9–5. Take I-49 exit 35, then about five miles east on Highway V.</p><a href="https://www.google.com/maps/search/?api=1&query=George%20Washington%20Carver%20National%20Monument%2C%205646%20Carver%20Rd%2C%20Diamond%2C%20MO">Map &amp; photos ›</a> · <span style="font-size:13px">(417) 325-4151</span></div><div class="s2"><span class="stamp">5:30 PM</span><b>Check in · KC hotel</b><p>Not booked yet. Near the Country Club Plaza works best for tonight.</p></div><div class="s2"><span class="stamp">6:30 PM</span><b>Dinner · Joe’s Kansas City BBQ <span style="font-weight:500;color:var(--mute);font-size:13px">(Brayden, Dad)</span></b><p>The original, inside a working gas station at 47th &amp; Mission (3002 W 47th Ave, Kansas City, KS). Open until 9 PM and closed Sundays, so tonight’s our shot. Expect a line.</p><a href="https://www.google.com/maps/search/?api=1&query=Joe%E2%80%99s%20Kansas%20City%20Bar-B-Que%2C%203002%20W%2047th%20Ave%2C%20Kansas%20City%2C%20KS">Map &amp; photos ›</a> · <span style="font-size:13px">(913) 722-3366</span></div><div class="s2"><span class="stamp">8:00 PM</span><b>Country Club Plaza Lights <span style="font-weight:500;color:var(--mute);font-size:13px">(Brooke, Mom)</span></b><p>15 blocks of Spanish-style buildings outlined in jewel-colored lights, on nightly through Jan 10, 2027. Rain is possible late, so bring umbrellas.</p><a href="https://www.google.com/maps/search/?api=1&query=Country%20Club%20Plaza%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div></div></div><div class="sd2"><div class="sh2"><b>Sun Dec 6 · Anniversary day in Kansas City</b><span>Kansas City · 54°/32° Rain & drizzle</span></div><div class="sb2"><div class="s2"><span class="stamp">7:30 AM · optional</span><b>Dad’s morning walk · Loose Park <span style="font-weight:500;color:var(--mute);font-size:13px">(Dad)</span></b><p>A paved, mostly flat loop of about a mile just south of the Plaza, around a small lake and the rose garden, with Civil War markers along the way. Calm and uncrowded early. If it’s raining, skip it.</p><a href="https://www.google.com/maps/search/?api=1&query=Loose%20Park%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><h4>Sunday option: Holidays & history</h4><div class="s2"><span class="stamp">10:00 AM</span><b>National WWI Museum &amp; Memorial <span style="font-weight:500;color:var(--mute);font-size:13px">(Brayden, Dad)</span></b><p>Open Wed–Mon 10–5. Ride up Liberty Memorial Tower for the skyline view (separate ticket).</p><a href="https://www.google.com/maps/search/?api=1&query=National%20WWI%20Museum%20and%20Memorial%2C%202%20Memorial%20Dr%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a> · <span style="font-size:13px">(816) 888-8100</span></div><div class="s2"><span class="stamp">12:30 PM</span><b>Lunch at Union Station or Crown Center</b><p>Both are close to the museum, and both are indoors.</p></div><div class="s2"><span class="stamp">1:30 PM</span><b>Holiday Reflections · Union Station <span style="font-weight:500;color:var(--mute);font-size:13px">(Brooke)</span></b><p>Walk-thru holiday village with giant mirrored ornaments, a 30-ft tree and the holiday model trains. $12 Friday–Sunday.</p><a href="https://www.google.com/maps/search/?api=1&query=Union%20Station%2C%2030%20W%20Pershing%20Rd%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">3:30 PM · optional</span><b>Josey Records · Crossroads <span style="font-weight:500;color:var(--mute);font-size:13px">(Brayden)</span></b><p>A huge record store in the Crossroads Arts District, a short drive from Union Station, with tens of thousands of records and CDs across rock, soul, jazz and hip-hop. Sundays open around noon to 6; check hours.</p><a href="https://www.google.com/maps/search/?api=1&query=Josey%20Records%2C%201815%20McGee%20St%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">4:30 PM</span><b>Hallmark Christmas Experience <span style="font-weight:500;color:var(--mute);font-size:13px">(Mom)</span></b><p>At Crown Center, weekends through Dec 20. The market and Crown Center Square are free, with nightly light shows on the Mayor’s Christmas Tree. Some extras are ticketed.</p><a href="https://www.google.com/maps/search/?api=1&query=Crown%20Center%20Square%2C%202450%20Grand%20Blvd%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">6:30 PM</span><b>Anniversary dinner for Mom &amp; Dad</b><p>Something special to toast 53 years. The Plaza is close and festive with the lights on. Book a table ahead; Sunday nights fill up in December.</p><a href="https://www.google.com/maps/search/?api=1&query=Country%20Club%20Plaza%20restaurants%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><h4>Sunday option: Art & baseball</h4><div class="s2"><span class="stamp">10:00 AM</span><b>Nelson-Atkins Museum of Art <span style="font-weight:500;color:var(--mute);font-size:13px">(Mom, Brooke)</span></b><p>Free for everyone; check in at the desk or online. Open Sunday 10–5. Find the giant Shuttlecocks on the lawn. Garage parking is $20.</p><a href="https://www.google.com/maps/search/?api=1&query=Nelson-Atkins%20Museum%20of%20Art%2C%204525%20Oak%20St%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">12:00 PM</span><b>Negro Leagues Baseball Museum <span style="font-weight:500;color:var(--mute);font-size:13px">(Brayden, Dad)</span></b><p>In the 18th &amp; Vine Jazz District. Opens at noon on Sundays and is closed Mondays, so today’s the day.</p><a href="https://www.google.com/maps/search/?api=1&query=Negro%20Leagues%20Baseball%20Museum%2C%201616%20E%2018th%20St%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a> · <span style="font-size:13px">(816) 221-1920</span></div><div class="s2"><span class="stamp">2:30 PM</span><b>Late lunch near 18th &amp; Vine</b><p>Grab food nearby before heading on.</p></div><div class="s2"><span class="stamp">3:30 PM · optional</span><b>Josey Records · Crossroads <span style="font-weight:500;color:var(--mute);font-size:13px">(Brayden)</span></b><p>A huge record store in the Crossroads Arts District, about 10 minutes from 18th &amp; Vine, with tens of thousands of records and CDs across rock, soul, jazz and hip-hop. Sundays open around noon to 6; check hours.</p><a href="https://www.google.com/maps/search/?api=1&query=Josey%20Records%2C%201815%20McGee%20St%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">4:30 PM</span><b>Crown Center tree &amp; market</b><p>Free holiday market and nightly light shows on the Mayor’s Christmas Tree.</p><a href="https://www.google.com/maps/search/?api=1&query=Crown%20Center%20Square%2C%202450%20Grand%20Blvd%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">6:30 PM</span><b>Anniversary dinner for Mom &amp; Dad</b><p>Something special to toast 53 years. The Plaza is close and festive with the lights on. Book a table ahead; Sunday nights fill up in December.</p><a href="https://www.google.com/maps/search/?api=1&query=Country%20Club%20Plaza%20restaurants%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><h4>Sunday option: Cars & art</h4><div class="s2"><span class="stamp">10:00 AM</span><b>Nelson-Atkins Museum of Art <span style="font-weight:500;color:var(--mute);font-size:13px">(Mom, Brooke)</span></b><p>Free; open Sunday 10–5. Mom’s painters’ pick, plus the giant Shuttlecocks on the lawn. Garage parking is $20.</p><a href="https://www.google.com/maps/search/?api=1&query=Nelson-Atkins%20Museum%20of%20Art%2C%204525%20Oak%20St%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">12:30 PM</span><b>Lunch on the way south</b><p>Head toward Olathe, about 20 minutes from downtown.</p></div><div class="s2"><span class="stamp">1:30 PM</span><b>Kansas City Automotive Museum · Olathe <span style="font-weight:500;color:var(--mute);font-size:13px">(Dad, Mom)</span></b><p>More than 30 cars and motorcycles, plus KC’s racing and car-building history. Listed open Sunday afternoons and closed Mondays; call to confirm the Sunday start time.</p><a href="https://www.google.com/maps/search/?api=1&query=Kansas%20City%20Automotive%20Museum%2C%2015095%20W%20116th%20St%2C%20Olathe%2C%20KS">Map &amp; photos ›</a> · <span style="font-size:13px">(913) 322-4227</span></div><div class="s2"><span class="stamp">4:30 PM</span><b>Crown Center tree &amp; market <span style="font-weight:500;color:var(--mute);font-size:13px">(Mom)</span></b><p>Back into the city for the free holiday market and the Mayor’s Christmas Tree light show.</p><a href="https://www.google.com/maps/search/?api=1&query=Crown%20Center%20Square%2C%202450%20Grand%20Blvd%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">6:30 PM</span><b>Anniversary dinner for Mom &amp; Dad</b><p>Something special to toast 53 years. The Plaza is close and festive with the lights on. Book a table ahead; Sunday nights fill up in December.</p><a href="https://www.google.com/maps/search/?api=1&query=Country%20Club%20Plaza%20restaurants%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><h4>Sunday option: Truman & stamps</h4><div class="s2"><span class="stamp">9:30 AM</span><b>Harry S Truman National Historic Site <span style="font-weight:500;color:var(--mute);font-size:13px">(Brooke)</span></b><p>Start at the visitor center at 223 N Main St, Independence, about 20 minutes from downtown KC. Tours of the Truman Home are free but need a same-day ticket from the visitor center, first come, first served, 8 people per tour. The park is open Wednesday–Sunday, so today’s the only chance.</p><a href="https://www.google.com/maps/search/?api=1&query=Harry%20S%20Truman%20National%20Historic%20Site%20Visitor%20Center%2C%20223%20N%20Main%20St%2C%20Independence%2C%20MO">Map &amp; photos ›</a> · <span style="font-size:13px">(816) 254-9929</span></div><div class="s2"><span class="stamp">12:00 PM</span><b>Lunch on Independence Square</b><p>A few blocks from the Truman Home.</p></div><div class="s2"><span class="stamp">1:00 PM</span><b>Truman Presidential Library &amp; Museum</b><p>Open Sundays noon–5 from April through December. Adult admission is $12.</p><a href="https://www.google.com/maps/search/?api=1&query=Harry%20S.%20Truman%20Library%20and%20Museum%2C%20500%20W%20US%20Hwy%2024%2C%20Independence%2C%20MO">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">4:30 PM</span><b>Crown Center tree &amp; market</b><p>Back into the city for the free holiday market and the Mayor’s Christmas Tree light show.</p><a href="https://www.google.com/maps/search/?api=1&query=Crown%20Center%20Square%2C%202450%20Grand%20Blvd%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">6:30 PM</span><b>Anniversary dinner for Mom &amp; Dad</b><p>Something special to toast 53 years. The Plaza is close and festive with the lights on. Book a table ahead; Sunday nights fill up in December.</p><a href="https://www.google.com/maps/search/?api=1&query=Country%20Club%20Plaza%20restaurants%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div></div></div><div class="sd2"><div class="sh2"><b>Mon Dec 7 · One more stop, then home</b><span>Kansas City</span></div><div class="sb2"><div class="s2"><span class="stamp">7:30 AM · optional</span><b>Dad’s morning walk · Loose Park or Brush Creek <span style="font-weight:500;color:var(--mute);font-size:13px">(Dad)</span></b><p>Loose Park’s loop again, or the path along Brush Creek through the Plaza, quiet before the shops open.</p><a href="https://www.google.com/maps/search/?api=1&query=Loose%20Park%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">9:00 AM</span><b>Pick up the GMC truck parts <span style="font-weight:500;color:var(--mute);font-size:13px">(Mom)</span></b><p>Mom’s parts pickup in Kansas City. Shop and time to be added. Leave trunk space!</p></div><div class="s2"><span class="stamp">9:30 AM</span><b>Check out</b><p>Pack the car the night before so the morning is easy.</p></div><div class="s2"><span class="stamp">10:00 AM</span><b>Option: Arabia Steamboat Museum <span style="font-weight:500;color:var(--mute);font-size:13px">(Brayden, Dad)</span></b><p>In the River Market. Open Monday–Saturday 10–5, last tour 3:30. Plan about 90 minutes.</p><a href="https://www.google.com/maps/search/?api=1&query=Arabia%20Steamboat%20Museum%2C%20400%20Grand%20Blvd%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">11:00 AM · optional</span><b>Option: Mills Record Company · Westport <span style="font-weight:500;color:var(--mute);font-size:13px">(Brayden)</span></b><p>A Westport favorite near the Plaza, open since 2013, with new and used vinyl. Opens at 11 on Mondays, so it fits before the drive home.</p><a href="https://www.google.com/maps/search/?api=1&query=Mills%20Record%20Company%2C%204045%20Broadway%20Blvd%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a> · <span style="font-size:13px">(816) 960-3775</span></div><div class="s2"><span class="stamp">or</span><b>Option: Nelson-Atkins</b><p>If we did the other Sunday plan. Free and open Mondays 10–5.</p><a href="https://www.google.com/maps/search/?api=1&query=Nelson-Atkins%20Museum%20of%20Art%2C%20Kansas%20City%2C%20MO">Map &amp; photos ›</a></div><div class="s2"><span class="stamp">Noon</span><b>Drive home, or stay another night</b><p>Kansas City to Tomball is roughly 12 hours of driving, so split it with an overnight or stay one more night in KC.</p></div><div class="s2"><span class="stamp">If via I-30 · optional</span><b>Clinton Birthplace Home · Hope, AR</b><p>If the drive home goes through Texarkana, this National Historic Site is about 30 miles from there. Its listed hours include Monday (closed Wed–Thu), with free ranger-led tours every 30 minutes until 4 PM. Call to confirm.</p><a href="https://www.google.com/maps/search/?api=1&query=President%20William%20Jefferson%20Clinton%20Birthplace%20Home%20National%20Historic%20Site%2C%20Hope%2C%20AR">Map &amp; photos ›</a> · <span style="font-size:13px">(870) 777-4455</span></div></div></div><h2 style="margin-top:34px">Something for everyone</h2><div class="card" style="margin-top:12px"><h3>Mom <span style="font-size:15px;color:var(--mute)">· painter & classic GMC restorer</span></h3><div class="s2" style="padding:6px 0"><span class="stamp">Fri Dec 4 · 5 PM</span> <b style="display:inline">Downtown Gallery Walk</b> <span style="color:var(--mute);font-size:14px">— First Friday: new shows in the galleries, free</span></div><div class="s2" style="padding:6px 0"><span class="stamp">Sat Dec 5</span> <b style="display:inline">Crystal Bridges or the Museum of Automobiles</b> <span style="color:var(--mute);font-size:14px">— Art in the woods, or 50+ restored classics</span></div><div class="s2" style="padding:6px 0"><span class="stamp">Sun Dec 6</span> <b style="display:inline">Nelson-Atkins + KC Automotive Museum</b> <span style="color:var(--mute);font-size:14px">— The “Cars &amp; art” Sunday plan</span></div><div class="s2" style="padding:6px 0"><span class="stamp">Mon Dec 7 · 9 AM</span> <b style="display:inline">Pick up the truck parts</b> <span style="color:var(--mute);font-size:14px">— Address to come. Leave trunk space!</span></div></div><div class="card" style="margin-top:12px"><h3>Dad <span style="font-size:15px;color:var(--mute)">· morning walker & race-car fan</span></h3><div class="s2" style="padding:6px 0"><span class="stamp">Thu & Fri · 7:30 AM</span> <b style="display:inline">Hot Springs Creek Greenway</b> <span style="color:var(--mute);font-size:14px">— Paved creekside path, quiet early</span></div><div class="s2" style="padding:6px 0"><span class="stamp">Sun & Mon · 7:30 AM</span> <b style="display:inline">Loose Park loop</b> <span style="color:var(--mute);font-size:14px">— About a mile, flat and paved, near the Plaza</span></div><div class="s2" style="padding:6px 0"><span class="stamp">Sun Dec 6</span> <b style="display:inline">KC Automotive Museum</b> <span style="color:var(--mute);font-size:14px">— Home of the “Kansas City Flash,” 1965 Le Mans winner</span></div><div class="s2" style="padding:6px 0"><span class="stamp">Sat Dec 5</span> <b style="display:inline">Museum of Automobiles</b> <span style="color:var(--mute);font-size:14px">— Antique racer and 50+ restored cars (detour)</span></div></div><div class="card" style="margin-top:12px"><h3>Brayden <span style="font-size:15px;color:var(--mute)">· 18, college freshman & vinyl digger</span></h3><div class="s2" style="padding:6px 0"><span class="stamp">Thu Dec 3 · 1 PM</span> <b style="display:inline">Gangster Museum of America</b> <span style="color:var(--mute);font-size:14px">— Capone-era Hot Springs, perfect storm-day plan</span></div><div class="s2" style="padding:6px 0"><span class="stamp">Sat Dec 5 · 6:30 PM</span> <b style="display:inline">Joe’s Kansas City BBQ</b> <span style="color:var(--mute);font-size:14px">— Burnt ends in a gas station</span></div><div class="s2" style="padding:6px 0"><span class="stamp">Sun Dec 6</span> <b style="display:inline">WWI Museum or Negro Leagues Museum</b> <span style="color:var(--mute);font-size:14px">— Two of KC’s best museums</span></div><div class="s2" style="padding:6px 0"><span class="stamp">Thu · Sat · Sun · Mon</span> <b style="display:inline">A record store in every city</b> <span style="color:var(--mute);font-size:14px">— Hot Springs, Bentonville, Josey Records &amp; Mills in KC</span></div><div class="s2" style="padding:6px 0"><span class="stamp">All week</span> <b style="display:inline">Road-trip bingo champion</b> <span style="color:var(--mute);font-size:14px">— Defend the title in the car</span></div></div><div class="card" style="margin-top:12px"><h3>Brooke <span style="font-size:15px;color:var(--mute)">· photographer & stamp collector</span></h3><div class="s2" style="padding:6px 0"><span class="stamp">Thu Dec 3 · 9 AM</span> <b style="display:inline">Fordyce Bathhouse</b> <span style="color:var(--mute);font-size:14px">— Three passport stamps and stained glass inside</span></div><div class="s2" style="padding:6px 0"><span class="stamp">Fri Dec 4 · 9:30 AM</span> <b style="display:inline">Hot Springs Mountain Tower</b> <span style="color:var(--mute);font-size:14px">— 360° view from a 216-ft tower</span></div><div class="s2" style="padding:6px 0"><span class="stamp">Fri & Sat nights</span> <b style="display:inline">Garvan lights + Plaza lights</b> <span style="color:var(--mute);font-size:14px">— The two big light shows of the trip</span></div><div class="s2" style="padding:6px 0"><span class="stamp">Sun Dec 6</span> <b style="display:inline">Union Station &amp; Nelson-Atkins Shuttlecocks</b> <span style="color:var(--mute);font-size:14px">— Grand hall, giant ornaments, giant shuttlecocks</span></div></div><h2 style="margin-top:34px">Park stamps</h2><div class="card" style="margin-top:12px"><div class="s2"><span class="stamp">Thu Dec 3 · must-do</span><b>Hot Springs National Park</b><p>Fordyce Bathhouse front porch, 9–5: park, bathtub and Fordyce stamps</p></div><div class="s2"><span class="stamp">Sat Dec 5 · on the way</span><b>Fort Smith National Historic Site</b><p>Visitor center, Tue–Sat 9–5 in winter</p></div><div class="s2"><span class="stamp">Sat Dec 5 · near Joplin</span><b>George Washington Carver National Monument</b><p>Free, daily 9–5; I-49 exit 35</p></div><div class="s2"><span class="stamp">Sun Dec 6 · Independence</span><b>Harry S Truman National Historic Site</b><p>Open Wed–Sun only; “Truman & stamps” plan</p></div><div class="s2"><span class="stamp">Mon Dec 7 · if home via Texarkana</span><b>Clinton Birthplace Home</b><p>Hope, AR; listed as closed Wed–Thu</p></div></div><p class="fine">You’re seeing the read-only version. Open this page in a web browser for the interactive plan, map, bingo and photo wall.</p></div>
+    <div class="quick reveal" aria-label="Find nearby">
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=gas+station+near+me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8l3 2v7a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>Gas</a>
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=restaurants+near+me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1-4 3.5-4 7v3h4"/></svg>Food</a>
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=coffee+near+me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>Coffee</a>
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=rest+stop+near+me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="5" r="2"/><circle cx="17" cy="5" r="2"/><path d="M7 9v12M5 13l2-4 2 4M17 9l-3 7h6zM17 16v5"/></svg>Restroom</a>
+    </div>
+  </div>
+</section>
+
+<section class="band needs-js" id="days">
+  <div class="wrap">
+    <p class="eyebrow">Day by day</p>
+    <h2>The plan</h2>
+    <p class="lead">Swipe the card or tap a day. Tap any stop for details, directions and a fun fact.</p>
+    <div class="wf" id="wf" aria-label="Highlight stops for"></div>
+    <div class="chips" id="chips" role="tablist" aria-label="Trip days"></div>
+    <div class="panel" id="panel"></div>
+  </div>
+</section>
+
+<section class="band needs-js" id="people" style="padding-top:24px">
+  <div class="wrap">
+    <p class="eyebrow">Picked for each of us</p>
+    <h2>Something for everyone</h2>
+    <p class="lead">Tap “See it” to jump to that day with that person’s stops highlighted.</p>
+    <div class="ppl" id="ppl"></div>
+  </div>
+</section>
+
+<section class="band needs-js" id="passport" style="padding-top:24px">
+  <div class="wrap">
+    <p class="eyebrow">For Brooke’s passport book</p>
+    <h2>Park stamps</h2>
+    <p class="lead">National Park sites on or near our route. Tap the circle when you’ve got the stamp.</p>
+    <ul class="pp" id="pp"></ul>
+    <div class="ppbar"><span id="ppn"></span><i><em id="ppbar"></em></i></div>
+  </div>
+</section>
+
+<section class="mapband band needs-js" id="route">
+  <div class="wrap">
+    <p class="eyebrow">The route</p>
+    <h2 style="color:var(--ivory)">Drag to drive it</h2>
+    <p class="lead">Slide through the week and watch the car go. Drive times are without stops.</p>
+    <div class="map"><svg id="map" viewBox="0 0 400 430" role="img" aria-label="Route map: Tomball to Hot Springs to Kansas City and home"></svg></div>
+    <div class="ctl">
+      <button id="play" aria-label="Play the route"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
+      <input type="range" id="slider" min="0" max="6" step="1" value="0" aria-label="Trip day">
+    </div>
+    <div class="ticks"><span>Wed</span><span></span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span></div>
+    <div class="legcard" id="legcard" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band needs-js" id="fun">
+  <div class="wrap">
+    <p class="eyebrow">For the car</p>
+    <h2>Road-trip bingo</h2>
+    <p class="lead">Tap a square when you spot it. Get four in a row and the winner picks the next playlist.</p>
+    <div class="bingo" id="bingo"></div>
+    <div class="bbar"><span class="win" id="win" aria-live="polite"></span><button class="btn" id="breset">New card</button></div>
+  </div>
+</section>
+
+<section class="band" id="photos">
+  <div class="wrap">
+    <p class="eyebrow">Trip album</p>
+    <h2>Our photos</h2>
+    <p class="lead" id="phcount"></p>
+    <div class="filt needs-js" id="filt"></div>
+    <div class="wall needs-js" id="wall"></div>
+    <div class="how">
+      <b>How to add photos</b>
+      <ol>
+        <li>Text your favorite shots to Brooke.</li>
+        <li>Brooke drops them into the Claude chat with the day (and a caption, if you like).</li>
+        <li>They appear here on the wall and under that day. Same link, no account needed.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="info">
+  <div class="wrap">
+    <p class="eyebrow">Good to know</p>
+    <h2>Bookings &amp; lists</h2>
+    <div class="cards">
+      <div class="card needs-js">
+        <div class="ring"><svg viewBox="0 0 56 56" id="ringsvg"></svg><div><h3 style="margin:0">To-do</h3><span class="stamp" style="font-size:13px;color:var(--mute)" id="ringtxt"></span></div></div>
+        <ul class="todo" id="todo"></ul>
+      </div>
+      <div class="card ticket">
+        <div class="th"><span class="stamp">HOTEL · HOT SPRINGS</span><h3>Candlewood Suites</h3></div>
+        <div class="tb">
+          <dl class="kv">
+            <dt>Address</dt><dd>3404 Central Ave, Hot Springs, AR 71913</dd>
+            <dt>Front desk</dt><dd>(501) 624-4000</dd>
+            <dt>Nights</dt><dd>Wed Dec 2 – Fri Dec 4 (2 booked)</dd>
+            <dt>Times</dt><dd>Check-in 3 PM · out by noon</dd>
+            <dt>Room</dt><dd>Studio suite, 2 double beds</dd>
+            <dt>Paid</dt><dd>29,000 IHG points; 14.5%/night tax at hotel</dd>
+            <dt>Conf #</dt><dd>••••3829 (in Brooke’s email)</dd>
+          </dl>
+          <div class="acts">
+            <a class="btn pri" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Candlewood+Suites+Hot+Springs+3404+Central+Ave+Hot+Springs+AR">Directions</a>
+            <a class="btn" href="tel:+15016244000">Call (501) 624-4000</a>
+          </div>
+          <p class="fine" style="margin-top:14px">Cancelling or not showing up costs the first night. Reward-night refunds come back as points. No guns on the property.</p>
+        </div>
+      </div>
+      <div class="card ticket kc">
+        <div class="th"><span class="stamp">HOTEL · KANSAS CITY</span><h3>Not booked yet</h3></div>
+        <div class="tb">
+          <p style="margin:0 0 10px">2 nights, Sat Dec 5 – Mon Dec 7. Staying by the Country Club Plaza puts the lights a short walk away. Plaza-area hotels Visit KC lists:</p>
+          <ul style="margin:0;padding-left:20px;color:var(--mute)"><li>Hampton Inn &amp; Suites Country Club Plaza</li><li>Hilton Kansas City Country Club Plaza</li><li>Residence Inn Country Club Plaza</li><li>Kansas City Marriott Country Club Plaza</li><li>InterContinental at the Plaza</li></ul>
+        </div>
+      </div>
+      <details class="card needs-js">
+        <summary><h3 style="margin:0">Packing for the weather</h3><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <ul class="todo" id="pack" style="margin-top:8px"></ul>
+      </details>
+    </div>
+    <p class="fine">Weather, hours and prices were checked Dec 1, 2026 and can change. Recheck the forecast and road alerts each morning. Checkmarks, bingo and your Sunday pick are saved on each phone separately.</p>
+  </div>
+</section>
+<footer><span class="hand">Drive safe, eat well, take pictures.</span></footer>
+</main>
+
+<button class="fab needs-js" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Near me</button>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Find nearby"><div class="bd"></div><div class="sb"><div class="grab"></div><h3>What do we need?</h3><div class="grid" id="sgrid"></div></div></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lbs" id="lbs"></div>
+  <div class="lbbar"><button id="lbprev" aria-label="Previous photo">‹</button><button id="lbnext" aria-label="Next photo">›</button><button id="lbclose" aria-label="Close">×</button></div>
+</div>
+
+<nav class="tabs needs-js" aria-label="Sections"><div>
+  <a href="#today" data-s="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</a>
+  <a href="#days" data-s="days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan</a>
+  <a href="#route" data-s="route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Route</a>
+  <a href="#photos" data-s="photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>Photos</a>
+  <a href="#info" data-s="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4h10v16H5V8z"/><path d="M9 4v4H5M9 13h6M9 16h4"/></svg>Info</a>
+</div></nav>
+
+<script>
+{
+/* Photos can be embedded here for single-file hosting, or listed in photos.json beside the page. */
+const EMBED_PHOTOS=[];
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('trip26:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('trip26:'+k,JSON.stringify(v))}catch(e){}}};
+const dir=q=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const I={
+ car:'<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM7 19v2M17 19v2M5 11h14"/>',
+ museum:'<path d="M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/>',
+ walk:'<circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M8 12l2-4h4l2 4M12 8l-1 7"/>',
+ food:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1-4 3.5-4 7v3h4"/>',
+ bed:'<path d="M3 18V7M3 13h18v5M21 18v-3a3 3 0 0 0-3-3H10v1M7 11a2 2 0 1 0 0-.1"/>',
+ lights:'<path d="M3 5c4 4 14 4 18 0"/><path d="M7 8v2M12 9v2M17 8v2"/><circle cx="7" cy="12" r="1.6"/><circle cx="12" cy="13" r="1.6"/><circle cx="17" cy="12" r="1.6"/>',
+ camera:'<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>',
+ mtn:'<path d="M3 20l6-10 4 6 3-4 5 8z"/>',
+ steam:'<path d="M8 20c-2-2 2-4 0-6s2-4 0-6M13 20c-2-2 2-4 0-6s2-4 0-6M18 20c-2-2 2-4 0-6s2-4 0-6"/>',
+ tree:'<path d="M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5"/>',
+ ball:'<circle cx="12" cy="12" r="9"/><path d="M7 5c2 4 2 10 0 14M17 5c-2 4-2 10 0 14"/>',
+ flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ storm:'<path d="M7 16a4 4 0 1 1 1-7.9A6 6 0 0 1 19 10a3.5 3.5 0 0 1-1 6.9M12 13l-2 4h4l-2 4"/>',
+ home:'<path d="M4 11l8-7 8 7v9H4zM10 20v-5h4v5"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ tel:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+ web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ stamp:'<path d="M9 3h6v5l3 3v3H6v-3l3-3zM5 17h14v4H5z"/>',
+ vinyl:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5"/>',
+ truck:'<path d="M2 16V7h11v9M13 10h4l3 3v3h-7M2 16h2M10 16h5M20 16h1"/><circle cx="7" cy="17" r="2"/><circle cx="17.5" cy="17" r="2"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ chev:'<path d="M6 9l6 6 6-6"/>',
+ alert:'<path d="M12 3l10 18H2zM12 10v4M12 17.5v.5"/>'};
+const svg=(k,sw=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const KC={car:['#D6A34D','#fff7e6'],museum:['#287EAA','#e6f1f8'],walk:['#16A6A6','#e2f5f4'],food:['#D98276','#fbecea'],bed:['#80647D','#f1ecf0'],lights:['#D6A34D','#fbf3e2'],camera:['#D98276','#fbecea'],mtn:['#92A58B','#eef2ec'],steam:['#16A6A6','#e2f5f4'],tree:['#92A58B','#eef2ec'],ball:['#287EAA','#e6f1f8'],flag:['#D6A34D','#fff7e6'],stamp:['#005B68','#dcefec'],heart:['#D98276','#fbecea'],truck:['#80647D','#f1ecf0'],vinyl:['#282828','#ecebe7'],storm:['#80647D','#f1ecf0'],home:['#005B68','#e2eff0']};
+const PEOPLE={mom:['Mom','#80647D'],dad:['Dad','#287EAA'],bray:['Brayden','#0f8a8a'],me:['Brooke','#c9685b']};
+const whoHTML=w=>w&&w.length&&w.length<4?`<span class="who">${w.map(p=>`<i style="background:${PEOPLE[p][1]}">${PEOPLE[p][0]}</i>`).join('')}</span>`:'';
+let wfil=store.get('wfil','all');
+const WEB={'Hot Springs National Park · Fordyce Bathhouse':'https://www.nps.gov/hosp/','Bathhouse Row Emporium · Lamar Bathhouse':'https://www.nps.gov/hosp/planyourvisit/shopping.htm','Walk Bathhouse Row':'https://www.nps.gov/hosp/','Grand Promenade':'https://www.nps.gov/hosp/','Gangster Museum of America':'http://www.tgmoa.com','Downtown Record & CD Emporium':'https://hotsprings.org/places/activities/downtown-record-cd-emporium/','Hot Springs Mountain Drive & Tower':'https://www.hotsprings.org/places/activities/hot-springs-mountain-tower/','Dad’s morning walk · Hot Springs Creek Greenway':'https://hotsprings.org/places/activities/hot-springs-creek-greenway-trail/','Museum of Automobiles · Petit Jean Mountain':'https://www.museumofautos.com','Fort Smith National Historic Site':'https://www.nps.gov/fosm/','George Washington Carver National Monument':'https://www.nps.gov/gwca/','Dinner · Joe’s Kansas City BBQ':'https://www.joeskc.com','Country Club Plaza Lights':'https://www.visitkc.com/articles/kansas-city-plaza-lights/','Negro Leagues Baseball Museum':'https://nlbm.com','Harry S Truman National Historic Site':'https://www.nps.gov/hstr/','Truman Presidential Library & Museum':'https://www.trumanlibrary.gov/museum/hours','Kansas City Automotive Museum · Olathe':'https://kansascityautomuseum.com','Hallmark Christmas Experience':'https://experiencehallmarkchristmas.com','Josey Records · Crossroads':'https://joseyrecords.com/josey-records-kansas-city/','Option: Mills Record Company · Westport':'https://millsrecordcompany.com','Option: Arabia Steamboat Museum':'https://www.1856.com','Clinton Birthplace Home · Hope, AR':'https://www.nps.gov/wicl/','Dad’s morning walk · Loose Park':'https://www.kansascityhiker.com/jackson-county-trails/loose-park'};
+const PHOTO_I='<rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/>';
+const icon=k=>{const [c,b]=KC[k]||KC.car;return `<span class="ic" style="background:${b};color:${c}">${svg(k)}</span>`};
+
+/* ---------- TRIP DATA ---------- */
+const DAYS=[
+{id:'wed',date:'2026-12-02',dow:'Wed',md:'Dec 2',city:'Road day',sc:'road',title:'Tomball to Hot Springs',wx:{i:'sun',hi:68,lo:45,t:'Sunny'},
+ meta:['~400 mi','6½–7½ hrs driving','Leave 11–noon'],
+ stops:[
+ {t:'11:00 AM',m:660,k:'home',n:'Leave home',p:'Top off the tank before leaving. Wheels up between 11 and noon.'},
+ {t:'1:15 PM',m:795,k:'museum',n:'Stone Fort Museum · Nacogdoches',p:'Small, free history museum. Usually open Tue–Sat 9–5; plan 45–60 minutes and call ahead to confirm holiday hours.',q:'Stone Fort Museum, Nacogdoches, TX',tel:'9364682408',tl:'(936) 468-2408',tags:['Free','45–60 min']},
+ {t:'4:15 PM',m:975,k:'flag',who:['me'],n:'State Line photo · Texarkana',p:'Free photo stop at 500 N State Line Ave, with parking, food and fuel nearby. Last gas and restroom stop before Hot Springs.',q:'500 N State Line Ave, Texarkana',tags:['Free','15–30 min','Gas + restrooms'],f:'Texarkana is one city in two states. The state line runs right down State Line Avenue, so you can stand in Texas and Arkansas at once.'},
+ {t:'6:30 PM',m:1110,k:'bed',n:'Check in · Candlewood Suites',p:'3404 Central Ave. Check-in from 3 PM; expect to arrive between 6:30 and 8:30.',q:'Candlewood Suites Hot Springs, 3404 Central Ave, Hot Springs, AR',tel:'5016244000',tl:'(501) 624-4000'}]},
+{id:'thu',date:'2026-12-03',dow:'Thu',md:'Dec 3',city:'Hot Springs',sc:'storm',title:'Bathhouse Row morning',wx:{i:'storm',hi:62,lo:56,t:'Storms after noon'},
+ meta:['Outside before noon','Indoors after'],
+ warn:'The National Weather Service says Thursday’s storms in Arkansas could be strong to severe. Do outdoor things before noon, check alerts in the morning, and skip overlooks during lightning or heavy rain.',
+ stops:[
+ {t:'7:30 AM',m:450,k:'walk',opt:1,who:['dad'],n:'Dad’s morning walk · Hot Springs Creek Greenway',p:'A paved, off-road path that follows Hot Springs Creek from downtown toward the south side, past a sculpture garden and wooden creek bridges. Quiet early, before the storms. Walk out and back as far as feels good.',q:'Hot Springs Creek Greenway Trail, Hot Springs, AR',tags:['Paved','Quiet','Out & back']},
+ {t:'9:00 AM',m:540,k:'stamp',must:1,who:['me','mom','dad','bray'],n:'Hot Springs National Park · Fordyce Bathhouse',p:'Brooke’s must-do. The park visitor center and bathhouse museum at 369 Central Ave, open 9–5. Three passport stamps are on the front porch during open hours: the park cancellation, a bathtub and the Fordyce building. Rangers give short free talks inside; ask for today’s times.',q:'Fordyce Bathhouse Visitor Center, 369 Central Ave, Hot Springs, AR',tags:['Free','9 AM – 5 PM','3 passport stamps'],ps:'hosp',f:'Fordyce ran as a bathhouse from 1915 to 1962, sat empty for years, then reopened as the visitor center in 1989.'},
+ {t:'10:00 AM',m:600,k:'food',who:['mom'],n:'Bathhouse Row Emporium · Lamar Bathhouse',p:'The official park store, inside the 1923 Lamar Bathhouse at 515 Central Ave. It’s been known for coffee and hot chocolate made with the thermal spring water.',q:'Lamar Bathhouse, 515 Central Ave, Hot Springs, AR',tags:['Park store']},
+ {t:'10:30 AM',m:630,k:'steam',who:['me'],n:'Walk Bathhouse Row',p:'Stroll the row of historic bathhouses along Central Ave and look for the steaming spring fountains.',q:'Bathhouse Row, Hot Springs, AR',f:'The spring water fell as rain over 4,000 years ago, sank deep underground and comes back up at about 143°F.'},
+ {t:'11:00 AM',m:660,k:'walk',who:['dad'],n:'Grand Promenade',p:'Easy brick walkway just behind Bathhouse Row. Finish before the weather turns.',q:'Grand Promenade, Hot Springs, AR',tags:['Easy walk'],f:'Congress set these springs aside in 1832, about 40 years before Yellowstone became the first national park.'},
+ {t:'11:45 AM',m:705,k:'vinyl',opt:1,who:['bray'],n:'Downtown Record & CD Emporium',p:'Vintage vinyl in every genre (rock, jazz, R&B, country, soundtracks) in the shops underneath the historic Arlington Hotel, steps from Bathhouse Row. Indoors, so it works in the rain. Check hours before going.',q:'Downtown Record & CD Emporium, Arlington Hotel, Central Ave, Hot Springs, AR',tags:['Vinyl','Indoors']},
+ {t:'1:00 PM',m:780,k:'museum',opt:1,who:['bray','dad'],n:'Gangster Museum of America',p:'Indoor, guided tours of the 1920s–40s, when Al Capone, Lucky Luciano and other mobsters vacationed here. A good storm-day plan, right across from Bathhouse Row at 510 Central Ave. Tours run about an hour; call ahead for times.',q:'Gangster Museum of America, 510 Central Ave, Hot Springs, AR',tel:'5013181717',tl:'(501) 318-1717',tags:['Indoors','~1 hr tour'],f:'It also has a baseball gallery: Hot Springs was where major-league spring training got its start.'},
+ {t:'Afternoon',m:840,k:'storm',n:'Rest up if storms roll in',p:'Back to the hotel if the weather turns. Good time to sort photos.',tags:['Weather call'],w:'Storm risk'}]},
+{id:'fri',date:'2026-12-04',dow:'Fri',md:'Dec 4',city:'Hot Springs',sc:'lights',title:'Slow day, bright night',wx:{i:'cloud',hi:73,lo:48,t:'Mostly cloudy'},
+ meta:['Needs a 3rd night','Holiday lights tonight'],
+ warn:'Friday night isn’t booked yet. The current stay ends Friday at noon, so call Candlewood to add a night.',
+ stops:[
+ {t:'7:30 AM',m:450,k:'walk',opt:1,who:['dad'],n:'Dad’s morning walk · Greenway or Grand Promenade',p:'Same creekside Greenway, or the brick Grand Promenade behind Bathhouse Row, which is empty this early.',q:'Grand Promenade, Hot Springs, AR',tags:['Quiet']},
+ {t:'9:30 AM',m:570,k:'mtn',who:['me','dad'],n:'Hot Springs Mountain Drive & Tower',p:'Winding drive above downtown to the 216-ft Mountain Tower. Ride the elevator to the open-air deck for a 360° view of the Ouachita Mountains. Best on a clear morning. Adults $10, 55+ $8.',q:'Hot Springs Mountain Tower, 401 Hot Springs Mountain Dr, Hot Springs, AR',tags:['If clear','Photo spot','$10 / $8 55+'],f:'The view from the top stretches about 140 miles of Ouachita Mountains.'},
+ {t:'Midday',m:720,k:'food',n:'Lunch & downtown time',p:'Easy lunch and browsing on Central Ave, or a museum if anyone wants to be indoors.'},
+ {t:'5:00 PM',m:1020,k:'museum',who:['mom'],n:'Downtown Gallery Walk',p:'Lucky timing: Dec 4 is the first Friday, when downtown galleries open their new shows from 5 to 9 PM. Free. Stroll Central Ave for an hour before Garvan.',q:'Central Ave galleries, downtown Hot Springs, AR',web:'https://hotspringsarts.org',tags:['Free','5–9 PM','For Mom'],f:'Galleries have opened their doors on the first Friday of every month since 1989.'},
+ {t:'6:45 PM',m:1125,k:'lights',who:['me','mom'],n:'Garvan Gardens Holiday Lights',p:'5–9 PM with timed tickets, so book a later slot (around 7) to fit the Gallery Walk first. It closes for lightning or snow (with refunds) but stays open in rain.',q:'Garvan Woodland Gardens, 550 Arkridge Rd, Hot Springs, AR',web:'https://garvangardens.org',tags:['Tickets required','Photo spot']}]},
+{id:'sat',date:'2026-12-05',dow:'Sat',md:'Dec 5',city:'Road day',sc:'road2',title:'Up to Kansas City, two park stamps on the way',wx:{i:'cloud',hi:59,lo:50,t:'KC: rain late'},
+ meta:['~380 mi','6–7 hrs + stops','Via Fort Smith & I-49'],
+ tip:'Lots of good stops today. Pick what fits; anything marked Optional can be skipped if we’re running late.',
+ stops:[
+ {t:'8:00 AM',m:480,k:'car',n:'Check out & roll',p:'Early start so we have time for stops. North toward Fort Smith, then up I-49.'},
+ {t:'Detour?',m:560,k:'car',opt:1,who:['mom','dad'],n:'Museum of Automobiles · Petit Jean Mountain',p:'Over 50 restored vehicles from 1904 to 1981, including an antique racer, in a building on Petit Jean Mountain near Morrilton. A treat for a classic-truck restorer and a race fan. It’s a detour of roughly an hour off the direct route, so it likely means skipping Crystal Bridges. Adults $10, seniors $9.',q:'Museum of Automobiles, 8 Jones Ln, Morrilton, AR',tel:'5017275427',tl:'(501) 727-5427',tags:['Classic cars','Detour','$10 / $9 seniors'],f:'Winthrop Rockefeller bought the original collection in 1961 and built this museum to house it.'},
+ {t:'10:30 AM',m:630,k:'stamp',opt:1,who:['me','bray'],n:'Fort Smith National Historic Site',p:'Frontier fort, Judge Parker’s courtroom and the old jail, right by the Arkansas River. Winter hours are Tuesday–Saturday 9–5, so Saturday works. Most people spend at least 45 minutes; it’s free.',q:'Fort Smith National Historic Site, 301 Parker Ave, Fort Smith, AR',tags:['Free','Tue–Sat 9–5','~45 min','Passport stamp'],ps:'fosm',f:'It’s also a stop on the Trail of Tears National Historic Trail.'},
+ {t:'12:30 PM',m:750,k:'food',n:'Lunch in Bentonville',p:'Roughly halfway. Stretch, eat, refuel.',q:'Downtown Bentonville, AR',tags:['Gas + lunch']},
+ {t:'1:00 PM',m:780,k:'vinyl',opt:1,who:['bray'],n:'Block Street Records · Bentonville',p:'The Bentonville shop of a beloved Northwest Arkansas indie record store: new and vintage vinyl, cassettes and posters. Listed open around 11–7; a quick crate-dig while the others finish lunch. The original store is off the Fayetteville square if we stop there instead.',q:'Block Street Records Bentonville, AR',tel:'4799666232',tl:'(479) 966-6232',tags:['Vinyl','~30 min']},
+ {t:'1:15 PM',m:795,k:'museum',opt:1,who:['mom','me'],n:'Crystal Bridges Museum of American Art',p:'World-class American art in glass pavilions over a creek in the Ozark woods. General admission is free; open Saturday 10–6. Even a quick 45-minute loop is worth it.',q:'Crystal Bridges Museum of American Art, 600 Museum Way, Bentonville, AR',web:'https://crystalbridges.org',tags:['Free','Sat 10–6']},
+ {t:'3:00 PM',m:900,k:'stamp',opt:1,who:['me'],n:'George Washington Carver National Monument',p:'Carver’s birthplace farm near Diamond, MO. Free, open daily 9–5. Take I-49 exit 35, then about five miles east on Highway V.',q:'George Washington Carver National Monument, 5646 Carver Rd, Diamond, MO',tel:'4173254151',tl:'(417) 325-4151',tags:['Free','Daily 9–5','Passport stamp'],ps:'gwca',f:'Established in 1943, it was the first national monument dedicated to a Black American.'},
+ {t:'5:30 PM',m:1050,k:'bed',n:'Check in · KC hotel',p:'Not booked yet. Near the Country Club Plaza works best for tonight.',w:'To book'},
+ {t:'6:30 PM',m:1110,k:'food',who:['bray','dad'],n:'Dinner · Joe’s Kansas City BBQ',p:'The original, inside a working gas station at 47th & Mission (3002 W 47th Ave, Kansas City, KS). Open until 9 PM and closed Sundays, so tonight’s our shot. Expect a line.',q:'Joe’s Kansas City Bar-B-Que, 3002 W 47th Ave, Kansas City, KS',tel:'9137223366',tl:'(913) 722-3366',tags:['Closed Sundays','Expect a line'],f:'Joe’s opened in 1996 in this same gas station, so you can fill the tank and order burnt ends in one stop.'},
+ {t:'8:00 PM',m:1200,k:'lights',who:['me','mom'],n:'Country Club Plaza Lights',p:'15 blocks of Spanish-style buildings outlined in jewel-colored lights, on nightly through Jan 10, 2027. Rain is possible late, so bring umbrellas.',q:'Country Club Plaza, Kansas City, MO',tags:['Free','After dark'],f:'It started with a single strand of lights over a shop door in 1925. The first lighting ceremony was in 1930.'}]},
+{id:'sun',date:'2026-12-06',dow:'Sun',md:'Dec 6',city:'Kansas City',sc:'city',title:'Anniversary day in Kansas City',wx:{i:'rain',hi:54,lo:32,t:'Rain & drizzle'},
+ meta:['Mom & Dad’s 53rd','Mostly indoors','Pick a plan'],anniv:1,pre:[{t:'7:30 AM',m:450,k:'walk',opt:1,who:['dad'],n:'Dad’s morning walk · Loose Park',p:'A paved, mostly flat loop of about a mile just south of the Plaza, around a small lake and the rose garden, with Civil War markers along the way. Calm and uncrowded early. If it’s raining, skip it.',q:'Loose Park, Kansas City, MO',tags:['~1 mi loop','Paved','Quiet']}],
+ plans:{
+ a:{label:'Holidays & history',sub:'WWI Museum · Union Station · Crown Center',c:'#D98276',stops:[
+  {t:'10:00 AM',m:600,k:'museum',who:['bray','dad'],n:'National WWI Museum & Memorial',p:'Open Wed–Mon 10–5. Ride up Liberty Memorial Tower for the skyline view (separate ticket).',q:'National WWI Museum and Memorial, 2 Memorial Dr, Kansas City, MO',tel:'8168888100',tl:'(816) 888-8100',web:'https://www.theworldwar.org',tags:['Tickets','2–3 hrs'],f:'It’s the only American museum dedicated solely to World War I.'},
+  {t:'12:30 PM',m:750,k:'food',n:'Lunch at Union Station or Crown Center',p:'Both are close to the museum, and both are indoors.'},
+  {t:'1:30 PM',m:810,k:'tree',who:['me'],n:'Holiday Reflections · Union Station',p:'Walk-thru holiday village with giant mirrored ornaments, a 30-ft tree and the holiday model trains. $12 Friday–Sunday.',q:'Union Station, 30 W Pershing Rd, Kansas City, MO',web:'https://unionstation.org',tags:['$12','Model trains'],f:'The holiday model train display covers about 10,000 square feet.'},
+  {t:'3:30 PM',m:930,k:'vinyl',opt:1,who:['bray'],n:'Josey Records · Crossroads',p:'A huge record store in the Crossroads Arts District, a short drive from Union Station, with tens of thousands of records and CDs across rock, soul, jazz and hip-hop. Sundays open around noon to 6; check hours.',q:'Josey Records, 1815 McGee St, Kansas City, MO',tags:['Vinyl','Big selection']},
+  {t:'4:30 PM',m:990,k:'lights',who:['mom'],n:'Hallmark Christmas Experience',p:'At Crown Center, weekends through Dec 20. The market and Crown Center Square are free, with nightly light shows on the Mayor’s Christmas Tree. Some extras are ticketed.',q:'Crown Center Square, 2450 Grand Blvd, Kansas City, MO',tags:['Free square','Tree light show'],f:'The Mayor’s Christmas Tree stands 100 feet tall.'},
+  {t:'6:30 PM',m:1110,k:'heart',n:'Anniversary dinner for Mom & Dad',p:'Something special to toast 53 years. The Plaza is close and festive with the lights on. Book a table ahead; Sunday nights fill up in December.',q:'Country Club Plaza restaurants, Kansas City, MO',tags:['Reserve ahead'],w:'To book'}]},
+ b:{label:'Art & baseball',sub:'Nelson-Atkins · Negro Leagues Museum',c:'#287EAA',stops:[
+  {t:'10:00 AM',m:600,k:'museum',who:['mom','me'],n:'Nelson-Atkins Museum of Art',p:'Free for everyone; check in at the desk or online. Open Sunday 10–5. Find the giant Shuttlecocks on the lawn. Garage parking is $20.',q:'Nelson-Atkins Museum of Art, 4525 Oak St, Kansas City, MO',web:'https://nelson-atkins.org',tags:['Free','Parking $20'],f:'More than 5,000 years of art, free every day.'},
+  {t:'12:00 PM',m:720,k:'ball',who:['bray','dad'],n:'Negro Leagues Baseball Museum',p:'In the 18th & Vine Jazz District. Opens at noon on Sundays and is closed Mondays, so today’s the day.',q:'Negro Leagues Baseball Museum, 1616 E 18th St, Kansas City, MO',tel:'8162211920',tl:'(816) 221-1920',tags:['Sun 12–5','Closed Mon'],f:'Congress designated it America’s National Negro Leagues Baseball Museum in 2006.'},
+  {t:'2:30 PM',m:870,k:'food',n:'Late lunch near 18th & Vine',p:'Grab food nearby before heading on.'},
+  {t:'3:30 PM',m:930,k:'vinyl',opt:1,who:['bray'],n:'Josey Records · Crossroads',p:'A huge record store in the Crossroads Arts District, about 10 minutes from 18th & Vine, with tens of thousands of records and CDs across rock, soul, jazz and hip-hop. Sundays open around noon to 6; check hours.',q:'Josey Records, 1815 McGee St, Kansas City, MO',tags:['Vinyl','Big selection']},
+  {t:'4:30 PM',m:990,k:'lights',n:'Crown Center tree & market',p:'Free holiday market and nightly light shows on the Mayor’s Christmas Tree.',q:'Crown Center Square, 2450 Grand Blvd, Kansas City, MO',tags:['Free']},
+  {t:'6:30 PM',m:1110,k:'heart',n:'Anniversary dinner for Mom & Dad',p:'Something special to toast 53 years. The Plaza is close and festive with the lights on. Book a table ahead; Sunday nights fill up in December.',q:'Country Club Plaza restaurants, Kansas City, MO',tags:['Reserve ahead'],w:'To book'}]},
+ d:{label:'Cars & art',sub:'Nelson-Atkins · KC Automotive Museum',c:'#92A58B',stops:[
+  {t:'10:00 AM',m:600,k:'museum',who:['mom','me'],n:'Nelson-Atkins Museum of Art',p:'Free; open Sunday 10–5. Mom’s painters’ pick, plus the giant Shuttlecocks on the lawn. Garage parking is $20.',q:'Nelson-Atkins Museum of Art, 4525 Oak St, Kansas City, MO',web:'https://nelson-atkins.org',tags:['Free','Photo spot']},
+  {t:'12:30 PM',m:750,k:'food',n:'Lunch on the way south',p:'Head toward Olathe, about 20 minutes from downtown.'},
+  {t:'1:30 PM',m:810,k:'car',who:['dad','mom'],n:'Kansas City Automotive Museum · Olathe',p:'More than 30 cars and motorcycles, plus KC’s racing and car-building history. Listed open Sunday afternoons and closed Mondays; call to confirm the Sunday start time.',q:'Kansas City Automotive Museum, 15095 W 116th St, Olathe, KS',tel:'9133224227',tl:'(913) 322-4227',tags:['Race history','Sun afternoon'],f:'It honors Masten Gregory, the “Kansas City Flash,” who won the 1965 24 Hours of Le Mans.'},
+  {t:'4:30 PM',m:990,k:'lights',who:['mom'],n:'Crown Center tree & market',p:'Back into the city for the free holiday market and the Mayor’s Christmas Tree light show.',q:'Crown Center Square, 2450 Grand Blvd, Kansas City, MO',tags:['Free']},
+  {t:'6:30 PM',m:1110,k:'heart',n:'Anniversary dinner for Mom & Dad',p:'Something special to toast 53 years. The Plaza is close and festive with the lights on. Book a table ahead; Sunday nights fill up in December.',q:'Country Club Plaza restaurants, Kansas City, MO',tags:['Reserve ahead'],w:'To book'}]},
+ c:{label:'Truman & stamps',sub:'Truman Home · Library · Independence',c:'#80647D',stops:[
+  {t:'9:30 AM',m:570,k:'stamp',who:['me'],n:'Harry S Truman National Historic Site',p:'Start at the visitor center at 223 N Main St, Independence, about 20 minutes from downtown KC. Tours of the Truman Home are free but need a same-day ticket from the visitor center, first come, first served, 8 people per tour. The park is open Wednesday–Sunday, so today’s the only chance.',q:'Harry S Truman National Historic Site Visitor Center, 223 N Main St, Independence, MO',tel:'8162549929',tl:'(816) 254-9929',tags:['Free','Same-day tickets','Passport stamp'],ps:'hstr',f:'The visitor center plays a short free film, At Home with Harry & Bess, every 15 minutes.'},
+  {t:'12:00 PM',m:720,k:'food',n:'Lunch on Independence Square',p:'A few blocks from the Truman Home.'},
+  {t:'1:00 PM',m:780,k:'museum',n:'Truman Presidential Library & Museum',p:'Open Sundays noon–5 from April through December. Adult admission is $12.',q:'Harry S. Truman Library and Museum, 500 W US Hwy 24, Independence, MO',tags:['$12','Sun 12–5']},
+  {t:'4:30 PM',m:990,k:'lights',n:'Crown Center tree & market',p:'Back into the city for the free holiday market and the Mayor’s Christmas Tree light show.',q:'Crown Center Square, 2450 Grand Blvd, Kansas City, MO',tags:['Free']},
+  {t:'6:30 PM',m:1110,k:'heart',n:'Anniversary dinner for Mom & Dad',p:'Something special to toast 53 years. The Plaza is close and festive with the lights on. Book a table ahead; Sunday nights fill up in December.',q:'Country Club Plaza restaurants, Kansas City, MO',tags:['Reserve ahead'],w:'To book'}]}}},
+{id:'mon',date:'2026-12-07',dow:'Mon',md:'Dec 7',city:'Kansas City',sc:'home',title:'One more stop, then home',wx:null,
+ meta:['Decide Sunday night'],
+ stops:[
+ {t:'7:30 AM',m:450,k:'walk',opt:1,who:['dad'],n:'Dad’s morning walk · Loose Park or Brush Creek',p:'Loose Park’s loop again, or the path along Brush Creek through the Plaza, quiet before the shops open.',q:'Loose Park, Kansas City, MO',tags:['Quiet']},
+ {t:'9:00 AM',m:540,k:'truck',who:['mom'],n:'Pick up the GMC truck parts',p:'Mom’s parts pickup in Kansas City. Shop and time to be added. Leave trunk space!',w:'Address needed'},
+ {t:'9:30 AM',m:570,k:'bed',n:'Check out',p:'Pack the car the night before so the morning is easy.'},
+ {t:'10:00 AM',m:600,k:'museum',who:['bray','dad'],n:'Option: Arabia Steamboat Museum',p:'In the River Market. Open Monday–Saturday 10–5, last tour 3:30. Plan about 90 minutes.',q:'Arabia Steamboat Museum, 400 Grand Blvd, Kansas City, MO',tags:['~90 min'],f:'The Arabia sank in 1856. Its cargo was dug up in 1988, and the museum holds about 200 tons of it.'},
+ {t:'11:00 AM',m:660,k:'vinyl',opt:1,who:['bray'],n:'Option: Mills Record Company · Westport',p:'A Westport favorite near the Plaza, open since 2013, with new and used vinyl. Opens at 11 on Mondays, so it fits before the drive home.',q:'Mills Record Company, 4045 Broadway Blvd, Kansas City, MO',tel:'8169603775',tl:'(816) 960-3775',tags:['Vinyl','Opens 11 AM']},
+ {t:'or',m:601,k:'museum',n:'Option: Nelson-Atkins',p:'If we did the other Sunday plan. Free and open Mondays 10–5.',q:'Nelson-Atkins Museum of Art, Kansas City, MO',tags:['Free']},
+ {t:'Noon',m:720,k:'car',n:'Drive home, or stay another night',p:'Kansas City to Tomball is roughly 12 hours of driving, so split it with an overnight or stay one more night in KC.',tags:['Long drive']},
+ {t:'If via I-30',m:900,k:'stamp',opt:1,n:'Clinton Birthplace Home · Hope, AR',p:'If the drive home goes through Texarkana, this National Historic Site is about 30 miles from there. Its listed hours include Monday (closed Wed–Thu), with free ranger-led tours every 30 minutes until 4 PM. Call to confirm.',q:'President William Jefferson Clinton Birthplace Home National Historic Site, Hope, AR',tel:'8707774455',tl:'(870) 777-4455',tags:['Free','Passport stamp'],ps:'wicl'}]}];
+
+const TODO=[
+ {id:'fri',t:'Add Friday night at Candlewood',s:'Booking ends Fri Dec 4 at noon · (501) 624-4000',hot:1},
+ {id:'guests',t:'Update the guest count to 4',s:'The reservation lists 2 adults',hot:1},
+ {id:'garvan',t:'Buy Garvan Holiday Lights tickets',s:'Friday, timed entry, 5–9 PM',hot:1},
+ {id:'kchotel',t:'Book the KC hotel (Sat & Sun)',s:'Near the Country Club Plaza',hot:1},
+ {id:'dinner',t:'Book the anniversary dinner (Sun Dec 6)',s:'Mom & Dad’s 53rd. Somewhere special near the Plaza',hot:1},
+ {id:'parts',t:'Send Claude the truck-parts pickup details',s:'Shop name, address, and the day & time',hot:1},
+ {id:'passport',t:'Pack the passport book',s:'Hot Springs, Fort Smith, Carver, Truman'},
+ {id:'thuwx',t:'Thursday morning: check storm alerts',s:'weather.gov for Hot Springs'},
+ {id:'sunplan',t:'Pick the Sunday plan',s:'Four options, including Cars & art'},
+ {id:'mon',t:'Decide Monday: stay or start home',s:''}];
+const PACK=[
+ ['rain','Rain jackets & an umbrella','Thursday storms, Sunday rain'],
+ ['warm','A warm layer','KC dips near 32° Sunday night'],
+ ['shoes','Comfy walking shoes','Bathhouse Row, the Plaza, museums'],
+ ['chg','Phone + car chargers',''],
+ ['meds','Meds & glasses',''],
+ ['snack','Car snacks & water',''],
+ ['bag','Plastic bag for wet umbrellas','']];
+const BINGO=['Welcome to Arkansas sign','Steam from a spring','Out-of-state plate','Someone sings along','Bathhouse selfie','BBQ sauce on a shirt','Giant Christmas tree','A herd of cows','Gas station snack haul','Dad joke','Someone naps','Water tower','Missouri state sign','Holiday lights','Wrong turn','Rainy windshield','Train crossing','“Are we there yet?”','A deer','Someone sketching','A vinyl find','Classic pickup truck','Race car or hot rod','Big red barn','Rest stop','Car karaoke'];
+
+/* ---------- TIME ---------- */
+const nowCT=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:`${g('year')}-${g('month')}-${g('day')}`,m:+g('hour')*60+ +g('minute')}};
+let T=nowCT();
+const idxOf=d=>DAYS.findIndex(x=>x.date===d);
+let dayIdx=idxOf(T.d);const before=()=>T.d<DAYS[0].date, after=()=>T.d>DAYS[DAYS.length-1].date;
+const DEPART=Date.UTC(2026,11,2,17,0);
+
+let checks=store.get('checks',{}),plan=store.get('plan','a'),todos=store.get('todos',{}),packs=store.get('pack',{}),open=null;
+let sel=dayIdx>=0?dayIdx:(after()?DAYS.length-1:0);
+let PHOTOS=[],filt='all';
+const stopsOf=d=>d.plans?(d.pre||[]).concat(d.plans[plan]?d.plans[plan].stops:d.plans.a.stops):d.stops;
+
+/* ---------- CLOCK + NOW ---------- */
+function tick(){
+ const el=$('#clock');
+ if(Date.now()<DEPART){const s=Math.floor((DEPART-Date.now())/1e3),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
+  el.innerHTML=`<div class="clock">${[[d,'DAYS'],[h,'HRS'],[m,'MIN'],[x,'SEC']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><small>${l}</small></div>`).join('')}</div>`;
+ }else if(!after()){const n=Math.max(1,dayIdx+1);el.innerHTML=`<div><span class="stamp" style="font-size:12px;color:var(--mute)">NOW BOARDING</span><div style="font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;color:var(--teal)">Day ${n} of 6</div></div>`}
+ else el.innerHTML=`<div><span class="stamp" style="font-size:12px;color:var(--mute)">ARRIVED</span><div style="font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1">Trip complete</div></div>`;
+}
+function renderNow(){
+ const el=$('#now');let h='';
+ const frac=before()?0:after()?100:Math.min(100,(dayIdx+T.m/1440)/6*100);
+ if(before()){
+  const d=DAYS[0];
+  h=`<p class="eyebrow">First up</p><div class="big">${Date.parse(DAYS[0].date)-Date.parse(T.d)<=864e5?'We leave tomorrow':'Getting close'}</div><p class="lead" style="margin:0">Wednesday’s first stops:</p>
+  <ul class="mini">${d.stops.slice(0,3).map(s=>`<li>${icon(s.k)}<span class="stamp">${esc(s.t)}</span><b style="font-size:15px">${esc(s.n)}</b></li>`).join('')}</ul>`;
+ }else if(after()){
+  h=`<p class="eyebrow">Home again</p><div class="big">What a trip.</div><p class="lead" style="margin:0">Flip through the photo wall and relive it.</p>`;
+ }else{
+  const d=DAYS[dayIdx],s=stopsOf(d),nx=s.find(x=>x.m>=T.m-30);
+  h=`<p class="eyebrow">Today · ${d.dow} ${d.md}${d.wx?` · ${d.wx.hi}° ${d.wx.t}`:''}</p><div class="big">${esc(d.title)}</div>`;
+  h+=nx?`<ul class="mini"><li>${icon(nx.k)}<span class="stamp">${esc(nx.t)}</span><div><span class="now-b" style="margin:0 0 4px">NEXT UP</span><b style="display:block;font-size:15px">${esc(nx.n)}</b></div></li></ul>${nx.q?`<div class="acts"><a class="btn pri" target="_blank" rel="noopener" href="${dir(nx.q)}">${svg('pin')}Directions</a><a class="btn" href="#days">See the day</a></div>`:''}`
+   :`<p class="lead">That’s a wrap for today. Rest up.</p>`;
+ }
+ h+=`<div class="prog"><i style="width:${frac}%"></i><em style="left:${frac}%"></em></div><div class="progl"><span>Tomball</span><span>Hot Springs</span><span>KC</span></div>`;
+ el.innerHTML=h;
+ const hot=TODO.filter(t=>t.hot&&!todos[t.id]);
+ $('#alerts').innerHTML=hot.length&&!after()?`<a class="alert" href="#info" style="text-decoration:none">${svg('alert')}<div><b>${hot.length} still to book.</b> ${hot.map(t=>esc(t.t)).join(' · ')}</div></a>`:'';
+}
+
+/* ---------- DAY SCENES ---------- */
+const WXI={sun:'<circle cx="16" cy="16" r="7" fill="#D6A34D"/><g stroke="#D6A34D" stroke-width="2.5" stroke-linecap="round"><path d="M16 3v3M16 26v3M3 16h3M26 16h3M7 7l2 2M23 23l2 2M25 7l-2 2M9 23l-2 2"/></g>',
+ cloud:'<path d="M8 25h16a6 6 0 0 0 0-12 8 8 0 0 0-15 2 5 5 0 0 0-1 10z" fill="#A8DAD5"/>',
+ rain:'<path d="M8 20h16a6 6 0 0 0 0-12 8 8 0 0 0-15 2 5 5 0 0 0-1 10z" fill="#A8DAD5"/><g stroke="#287EAA" stroke-width="2.5" stroke-linecap="round"><path d="M11 24l-1.5 4M17 24l-1.5 4M23 24l-1.5 4"/></g>',
+ storm:'<path d="M8 19h16a6 6 0 0 0 0-12 8 8 0 0 0-15 2 5 5 0 0 0-1 10z" fill="#92A58B"/><path d="M17 19l-4 7h4l-2 5 6-8h-4l2-4z" fill="#D98276"/>'};
+const wxi=(k,s=22)=>k?`<svg viewBox="0 0 32 32" width="${s}" height="${s}">${WXI[k]}</svg>`:'<svg viewBox="0 0 32 32" width="22" height="22"><path d="M8 16h16M18 10l6 6-6 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';
+function scene(t){
+ const sky={road:['#287EAA','#A8DAD5'],storm:['#3d4f5a','#80647D'],lights:['#1f2440','#80647D'],road2:['#005B68','#92A58B'],city:['#4a5d6b','#80647D'],home:['#005B68','#D6A34D']}[t];
+ let s=`<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="400" height="150" fill="url(#g${t})"/>`;
+ if(t==='road'||t==='home')s+=`<circle cx="320" cy="38" r="18" fill="#F7F2E9" opacity=".9"/>`;
+ if(t==='storm')s+=`<g fill="#F7F2E9" opacity=".25"><ellipse cx="120" cy="30" rx="80" ry="18"/><ellipse cx="300" cy="40" rx="100" ry="20"/></g><path d="M250 30 l-14 30 h12 l-8 26 26 -36 h-12 l10 -20z" fill="#D6A34D"/><g stroke="#A8DAD5" stroke-width="1.5" opacity=".6">${Array.from({length:22},(_,i)=>`<path d="M${i*19} ${50+i%3*8} l-6 14"/>`).join('')}</g>`;
+ if(t==='city')s+=`<g stroke="#A8DAD5" stroke-width="1.5" opacity=".55">${Array.from({length:26},(_,i)=>`<path d="M${i*16} ${20+i%4*10} l-5 12"/>`).join('')}</g>`;
+ if(t==='lights'||t==='city'){s+=`<g fill="#4a3a48" opacity="${t==='city'?1:.0}"><rect x="200" y="50" width="26" height="100"/><rect x="230" y="30" width="22" height="120"/><rect x="256" y="64" width="30" height="90"/><rect x="290" y="20" width="10" height="130"/><rect x="304" y="58" width="28" height="92"/><rect x="336" y="76" width="64" height="74"/></g>`}
+ if(t==='lights'){s+=`<g>${Array.from({length:8},(_,i)=>{const x=40+i*46,h=40+i%3*14;return `<path d="M${x} 150 l18 -${h} l18 ${h}z" fill="#3f5a52"/>`}).join('')}</g><path d="M0 70 Q100 100 200 70 T400 70" fill="none" stroke="#F7F2E944"/>${Array.from({length:16},(_,i)=>`<circle cx="${12+i*25}" cy="${80+Math.sin(i/1.3)*10}" r="3.5" fill="${['#D98276','#D6A34D','#A8DAD5'][i%3]}" class="tw" style="animation-delay:${i%5*.4}s"/>`).join('')}`}
+ if(t==='road'||t==='road2'||t==='home')s+=`<path d="M0 105 Q80 80 160 98 T320 92 T400 96 V150 H0Z" fill="#92A58B"/><path d="M0 120 Q120 100 240 116 T400 112 V150 H0Z" fill="#16A6A6"/><path d="M-10 150 C100 128 220 140 410 124" stroke="#282828" stroke-width="14" fill="none"/><path d="M-10 150 C100 128 220 140 410 124" stroke="#D6A34D" stroke-width="1.5" stroke-dasharray="8 8" fill="none"/>`;
+ if(t==='storm')s+=`<path d="M0 110 Q90 86 190 104 T400 98 V150 H0Z" fill="#6f8669"/><g transform="translate(70 104)"><rect y="8" width="60" height="22" fill="#F7F2E9"/><rect x="-4" y="2" width="68" height="7" fill="#D98276"/></g>`;
+ if(t==='city')s+=`<g fill="#D98276" opacity=".9">${[[60,40,1],[110,64,.7],[160,30,.8],[90,96,.6]].map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 6 C0 -2 10 -2 10 4 C10 -2 20 -2 20 6 C20 12 10 18 10 18 C10 18 0 12 0 6Z"/>`).join('')}</g><g fill="#D6A34D">${[[208,70],[236,50],[262,90],[310,80],[350,96],[240,96]].map(([x,y])=>`<rect x="${x}" y="${y}" width="3" height="4"/>`).join('')}</g><rect y="140" width="400" height="10" fill="#282828"/>`;
+ return s+'<rect y="70" width="400" height="80" fill="url(#sh)"/><defs><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></linearGradient></defs></svg>';
+}
+
+/* ---------- DAY PANEL ---------- */
+function renderChips(){
+ $('#chips').innerHTML=DAYS.map((d,i)=>`<button class="chip${i===sel?' on':''}" role="tab" aria-selected="${i===sel}" data-i="${i}">${d.date===T.d?'<span class="td">TODAY</span>':''}<small>${d.dow}</small><b>${d.md.split(' ')[1]}</b>${wxi(d.wx&&d.wx.i)}</button>`).join('');
+}
+function stopHTML(s,d,i,isNow){
+ const key=d.id+':'+(d.plans?plan+':':'')+i,done=!!checks[key],op=open===key;
+ const dim=wfil!=='all'&&!(s.who||[]).includes(wfil);
+ return `<li class="st${done?' done':''}${op?' open':''}${dim?' dim':''}" data-k="${key}">${icon(s.k)}
+ <div class="sc"><button class="sh" aria-expanded="${op}"><span><span class="stamp">${esc(s.t)}${isNow?'<span class="now-b">NOW</span>':''}${s.must?'<span class="must-b">MUST DO</span>':''}${s.opt?'<span class="opt-b">OPTIONAL</span>':''}</span><b>${esc(s.n)}</b>${whoHTML(s.who)}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${I.chev}</svg></button>
+ <div class="sd"><div><div class="in"><p>${esc(s.p)}</p>
+ ${(s.tags||s.w)?`<div class="tags">${(s.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${s.w?`<span class="tag w">${esc(s.w)}</span>`:''}</div>`:''}
+ ${s.f?`<div class="fact"><span class="hand">Did you know?</span><span>${esc(s.f)}</span></div>`:''}
+ <div class="acts">${s.q?`<a class="btn pri" target="_blank" rel="noopener" href="${dir(s.q)}">${svg('pin')}Directions</a>`:''}${s.tel?`<a class="btn" href="tel:+1${s.tel}">${svg('tel')}${s.tl}</a>`:''}${s.q?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.q)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${PHOTO_I}</svg>Photos</a>`:''}${(s.web||WEB[s.n])?`<a class="btn" target="_blank" rel="noopener" href="${s.web||WEB[s.n]}">${svg('web')}Website</a>`:''}<button class="btn${done?' ok':''}" data-done="${key}">${svg('check',2.6)}${done?'Done':'Mark done'}</button></div>
+ </div></div></div></div></li>`;
+}
+function renderDay(dirn){
+ const d=DAYS[sel],s=stopsOf(d),ph=PHOTOS.filter(p=>p.day===d.id),today=d.date===T.d;
+ const nxi=today?s.findIndex(x=>x.m>=T.m-30):-1;
+ let h=`<div class="dscene">${scene(d.sc)}<div class="dnav"><button data-step="-1" aria-label="Previous day" ${sel===0?'disabled style="opacity:.3"':''}>‹</button><button data-step="1" aria-label="Next day" ${sel===DAYS.length-1?'disabled style="opacity:.3"':''}>›</button></div>
+ <div class="lbl"><div><span class="stamp">${d.dow} · ${d.city}</span><b>${d.md}</b></div>${d.wx?`<div class="wx"><strong>${d.wx.hi}°</strong>${d.wx.lo}° low · ${d.wx.t}</div>`:''}</div></div>
+ <div class="dbody"><h3>${esc(d.title)}</h3><div class="meta">${d.meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`;
+ if(d.anniv)h+=annivCard(true);
+ if(d.tip)h+=`<div class="tip">${esc(d.tip)}</div>`;
+ if(d.warn)h+=`<div class="alert" style="margin:0 0 16px">${svg('alert')}<div><b>Heads up.</b> ${esc(d.warn)}</div></div>`;
+ if(d.plans)h+=`<div class="picker" role="radiogroup" aria-label="Sunday plan">${Object.entries(d.plans).map(([k,v])=>`<button class="pick${k===plan?' on':''}" role="radio" aria-checked="${k===plan}" data-plan="${k}"><div class="em" style="background:linear-gradient(135deg,${v.c},${k==='a'?'#D6A34D':'#16A6A6'})"></div><b>${v.label}</b><small>${v.sub}</small></button>`).join('')}</div>`;
+ h+=`<ol class="stops">${s.map((x,i)=>stopHTML(x,d,i,i===nxi)).join('')}</ol>`;
+ if(ph.length)h+=`<p class="eyebrow" style="margin-top:8px">Photos from this day</p><div class="dayph">${ph.map((p,j)=>`<button data-ph="${PHOTOS.indexOf(p)}" style="--r:${[-3,2,-1.5,3][j%4]}deg"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.cap||'Trip photo')}"></button>`).join('')}</div>`;
+ h+=`<div class="swipe-hint">‹ swipe for ${sel>0?DAYS[sel-1].dow:'—'} · ${sel<DAYS.length-1?DAYS[sel+1].dow:'—'} ›</div></div>`;
+ const p=$('#panel');p.innerHTML=h;p.classList.remove('slide-l','slide-r');
+ if(dirn){void p.offsetWidth;p.classList.add(dirn>0?'slide-l':'slide-r')}
+}
+function go(i){if(i<0||i>=DAYS.length||i===sel)return;const dn=i>sel?1:-1;sel=i;open=null;renderChips();renderDay(dn);centerChip(RM?'auto':'smooth')}
+function centerChip(b){const w=$('#chips'),c=w.children[sel];if(c)w.scrollTo({left:c.offsetLeft-w.clientWidth/2+c.clientWidth/2,behavior:b})}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)go(+b.dataset.i)});
+$('#panel').addEventListener('click',e=>{
+ const st=e.target.closest('[data-step]');if(st){go(sel+ +st.dataset.step);return}
+ const dn=e.target.closest('[data-done]');if(dn){const k=dn.dataset.done;checks[k]=!checks[k];store.set('checks',checks);renderDay();return}
+ const sh=e.target.closest('.sh');if(sh){const k=sh.closest('.st').dataset.k;open=open===k?null:k;
+  document.querySelectorAll('#panel .st').forEach(li=>{const o=li.dataset.k===open;li.classList.toggle('open',o);li.querySelector('.sh').setAttribute('aria-expanded',o)});return}
+ const pk=e.target.closest('[data-plan]');if(pk){plan=pk.dataset.plan;store.set('plan',plan);todos.sunplan=true;store.set('todos',todos);open=null;renderDay();renderTodo();renderNow();return}
+ const ph=e.target.closest('[data-ph]');if(ph)openLB(+ph.dataset.ph,PHOTOS);
+ const hb=e.target.closest('[data-hearts]');if(hb)hearts(hb);
+});
+let tx=0,ty=0;
+$('#panel').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('#panel').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(sel+(dx<0?1:-1))},{passive:true});
+
+/* ---------- ROUTE MAP ---------- */
+const P={tom:[150,396,'Tomball'],nac:[190,334,'Nacogdoches'],tex:[228,254,'Texarkana'],hs:[272,196,'Hot Springs'],fs:[180,176,'Fort Smith'],ben:[178,120,'Bentonville'],kc:[150,32,'Kansas City']};
+const ORDER=['tom','nac','tex','hs','fs','ben','kc'];
+const STEPS=[
+ {at:0,d:'Wed morning',t:'Leaving Tomball',n:'11 AM',p:'Full tank, snacks loaded. First stop Nacogdoches.'},
+ {at:3,d:'Wed evening',t:'Tomball → Hot Springs',n:'~400 mi',p:'Via Nacogdoches and the Texarkana state line. About 7 hours of driving.'},
+ {at:3,d:'Thursday',t:'Hot Springs',n:'Local',p:'Bathhouse Row in the morning, cozy afternoon if storms hit.'},
+ {at:3,d:'Friday',t:'Hot Springs',n:'Local',p:'Scenic drive, downtown, Garvan holiday lights at night.'},
+ {at:6,d:'Saturday',t:'Hot Springs → Kansas City',n:'~380 mi',p:'Up through Fort Smith, Bentonville and past Joplin on I-49, with two park stamps on the way. BBQ and Plaza lights tonight.'},
+ {at:6,d:'Sunday',t:'Kansas City',n:'53 yrs ♥',p:'Mom & Dad’s anniversary: museums or Truman’s hometown, the Crown Center tree and a special dinner.'},
+ {at:7,d:'Monday',t:'Kansas City → Tomball',n:'~12 hrs',p:'One more stop, then the long drive home. Worth splitting in two.'}];
+let routeLen=0,cum=[],carPos=0,anim=null;
+function renderMap(){
+ const d='M'+ORDER.map(k=>P[k][0]+' '+P[k][1]).join(' L');
+ let s=`<g stroke="#F7F2E912">${[86,172,258,344].map(y=>`<line x1="0" x2="400" y1="${y}" y2="${y}"/>`).join('')}${[100,200,300].map(x=>`<line y1="0" y2="430" x1="${x}" x2="${x}"/>`).join('')}</g>
+ <g font-size="12" fill="#A8DAD5" opacity=".55" font-family="'Special Elite',monospace"><text x="16" y="376">TEXAS</text><text x="296" y="300">ARKANSAS</text><text x="250" y="70">MISSOURI</text><text x="18" y="64">KANSAS</text><text x="18" y="206">OKLAHOMA</text></g>
+ <path d="M150 32 C 70 120, 80 330, 150 396" fill="none" stroke="#A8DAD5" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round" opacity=".7"/>
+ <path id="rpath" d="${d}" fill="none" stroke="#F7F2E926" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+ <path id="rdone" d="${d}" fill="none" stroke="#D6A34D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ for(const k of ORDER){const [x,y,n]=P[k],big=['tom','hs','kc'].includes(k),right=k==='fs'||k==='ben'?false:x<240||k==='hs';
+  s+=`<circle cx="${x}" cy="${y}" r="${big?8:5}" fill="${big?'#F7F2E9':'#00464f'}" stroke="#F7F2E9" stroke-width="2"/><text x="${right?x+14:x-12}" y="${y+5}" text-anchor="${right?'start':'end'}" font-family="${big?"'Bebas Neue'":'Montserrat'},sans-serif" font-size="${big?21:12}" fill="${big?'#F7F2E9':'#A8DAD5'}">${n}</text>`}
+ s+=`<g id="car"><circle r="17" fill="#D98276" opacity=".25"><animate attributeName="r" values="14;22;14" dur="2.4s" repeatCount="indefinite"/></circle><circle r="13" fill="#D98276"/><g transform="translate(-8 -7)" fill="#F7F2E9"><rect y="5" width="16" height="6" rx="2"/><path d="M3 5 L5.5 1 H11 L13.5 5Z"/><circle cx="4" cy="12" r="2" fill="#282828"/><circle cx="12" cy="12" r="2" fill="#282828"/></g></g>`;
+ $('#map').innerHTML=s;
+ const path=$('#rpath');routeLen=path.getTotalLength();
+ cum=[0];for(let i=1;i<ORDER.length;i++){const a=P[ORDER[i-1]],b=P[ORDER[i]];cum.push(cum[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1]))}
+ const dn=$('#rdone');dn.style.strokeDasharray=routeLen;
+}
+function lenFor(at){return at>=7?routeLen:cum[at]*(routeLen/cum[cum.length-1])}
+function placeCar(L){
+ const path=$('#rpath'),dn=$('#rdone');let x,y;
+ if(L>routeLen){const f=Math.min(1,(L-routeLen)/120);const t=f;x=(1-t)**3*150+3*(1-t)**2*t*70+3*(1-t)*t*t*80+t**3*150;y=(1-t)**3*32+3*(1-t)**2*t*120+3*(1-t)*t*t*330+t**3*396;dn.style.strokeDashoffset=0}
+ else{const pt=path.getPointAtLength(L);x=pt.x;y=pt.y;dn.style.strokeDashoffset=routeLen-L}
+ $('#car').setAttribute('transform',`translate(${x} ${y})`);
+}
+function setStep(i,animate){
+ const st=STEPS[i];const target=st.at===7?routeLen+120:lenFor(st.at);
+ const sl=$('#slider');sl.value=i;sl.style.setProperty('--p',i/6*100+'%');
+ $('#legcard').innerHTML=`<div><span class="stamp">${st.d}</span><b>${esc(st.t)}</b></div><div class="n">${st.n}</div><p>${esc(st.p)}</p>`;
+ cancelAnimationFrame(anim);
+ if(!animate||RM){carPos=target;placeCar(carPos);return}
+ const from=carPos,t0=performance.now(),dur=Math.min(1600,300+Math.abs(target-from)*4);
+ const f=now=>{const k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-(-2*k+2)**2/2;carPos=from+(target-from)*e;placeCar(carPos);if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f);
+}
+$('#slider').addEventListener('input',e=>setStep(+e.target.value,true));
+let playing=null;
+$('#play').addEventListener('click',()=>{if(playing){clearInterval(playing);playing=null;return}let i=0;setStep(0,false);playing=setInterval(()=>{i++;if(i>6){clearInterval(playing);playing=null;return}setStep(i,true)},1500)});
+
+/* ---------- BINGO ---------- */
+let card=store.get('bcard',null),marks=store.get('bmarks',{});
+function newCard(){const a=[...BINGO].sort(()=>Math.random()-.5).slice(0,15);a.splice(5,0,'FREE');card=a;marks={5:true};store.set('bcard',card);store.set('bmarks',marks)}
+if(!card||card.length!==16)newCard();
+const LINES=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];
+let won=false;
+function renderBingo(){
+ $('#bingo').innerHTML=card.map((c,i)=>`<button class="cell${marks[i]?' on':''}${c==='FREE'?' free':''}" data-b="${i}" aria-pressed="${!!marks[i]}">${c==='FREE'?'Free':esc(c)}</button>`).join('');
+ const w=LINES.filter(l=>l.every(i=>marks[i])).length;
+ $('#win').textContent=w?(w>1?`Bingo ×${w}!`:'Bingo!'):`${Object.keys(marks).filter(k=>marks[k]).length-1} spotted`;
+ if(w&&!won){won=true;confetti()}if(!w)won=false;
+}
+$('#bingo').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b||card[b.dataset.b]==='FREE')return;const i=b.dataset.b;marks[i]=!marks[i];store.set('bmarks',marks);renderBingo()});
+$('#breset').addEventListener('click',()=>{newCard();won=false;renderBingo()});
+function confetti(){if(RM)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const cols=['#D98276','#D6A34D','#16A6A6','#287EAA','#80647D','#92A58B'];const ps=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*12,vy:-Math.random()*14-6,s:Math.random()*6+4,c:cols[Math.floor(Math.random()*6)],r:Math.random()*6}));
+ let t=0;const f=()=>{x.clearRect(0,0,c.width,c.height);for(const p of ps){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}if(++t<110)requestAnimationFrame(f);else c.remove()};f()}
+
+/* ---------- PHOTOS ---------- */
+function renderPhotos(){
+ const used=DAYS.filter(d=>PHOTOS.some(p=>p.day===d.id));
+ $('#filt').innerHTML=PHOTOS.length?[['all','All']].concat(used.map(d=>[d.id,d.dow+' '+d.md])).map(([k,l])=>`<button data-f="${k}" class="${k===filt?'on':''}">${l}</button>`).join(''):'';
+ const list=filt==='all'?PHOTOS:PHOTOS.filter(p=>p.day===filt);
+ $('#phcount').textContent=PHOTOS.length?`${PHOTOS.length} photo${PHOTOS.length>1?'s':''} so far. Tap one to see it big.`:'Nothing here yet. Once we hit the road, our photos land on this wall.';
+ const rot=[-3,2.5,-1.5,3,-2,1.5];
+ $('#wall').innerHTML=PHOTOS.length?list.map((p,j)=>`<button class="pola" data-i="${j}" style="--r:${rot[j%6]}deg"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.cap||'Trip photo')}"><span>${esc(p.cap||(DAYS.find(d=>d.id===p.day)||{}).md||'')}</span></button>`).join('')
+  :[['Hot Springs',-3],['the Plaza lights',2.5],['all of us',-1.5]].map(([c,r])=>`<div class="pola" style="--r:${r}deg"><div class="ph"></div><span>${c}</span></div>`).join('');
+ $('#wall').onclick=e=>{const b=e.target.closest('button.pola');if(b)openLB(+b.dataset.i,list)};
+}
+$('#filt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;renderPhotos()});
+function openLB(i,list){$('#lbs').innerHTML=list.map(p=>{const d=DAYS.find(x=>x.id===p.day);return `<figure><img src="${esc(p.src)}" alt="${esc(p.cap||'Trip photo')}"><figcaption>${esc(p.cap||'')}${p.by?` · ${esc(p.by)}`:''}${d?`<small>${d.dow} ${d.md} · ${d.city}</small>`:''}</figcaption></figure>`}).join('');
+ $('#lb').classList.add('open');document.body.style.overflow='hidden';requestAnimationFrame(()=>{const f=$('#lbs').children[i];if(f)$('#lbs').scrollTo({left:f.offsetLeft})});$('#lbclose').focus()}
+function closeLB(){$('#lb').classList.remove('open');document.body.style.overflow=''}
+const lstep=n=>$('#lbs').scrollBy({left:n*$('#lbs').clientWidth,behavior:'smooth'});
+$('#lbclose').onclick=closeLB;$('#lbprev').onclick=()=>lstep(-1);$('#lbnext').onclick=()=>lstep(1);
+$('#lb').addEventListener('click',e=>{if(e.target.tagName==='FIGURE')closeLB()});
+
+/* ---------- TODO + PACK ---------- */
+function renderTodo(){
+ $('#todo').innerHTML=TODO.map(t=>`<li><label><input type="checkbox" data-t="${t.id}" ${todos[t.id]?'checked':''}><span><b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span></label></li>`).join('');
+ const n=TODO.filter(t=>todos[t.id]).length,f=n/TODO.length,C=2*Math.PI*22;
+ $('#ringsvg').innerHTML=`<circle cx="28" cy="28" r="22" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="28" cy="28" r="22" fill="none" stroke="#16A6A6" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 28 28)"/><text x="28" y="33" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="18" fill="currentColor">${n}/${TODO.length}</text>`;
+ $('#ringtxt').textContent=n===TODO.length?'All done. Go have fun.':`${TODO.length-n} left`;
+}
+$('#todo').addEventListener('change',e=>{const c=e.target.closest('[data-t]');if(!c)return;todos[c.dataset.t]=c.checked;store.set('todos',todos);renderTodo();renderNow()});
+function renderPack(){$('#pack').innerHTML=PACK.map(([id,t,s])=>`<li><label><input type="checkbox" data-p="${id}" ${packs[id]?'checked':''}><span><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}</span></label></li>`).join('')}
+$('#pack').addEventListener('change',e=>{const c=e.target.closest('[data-p]');if(!c)return;packs[c.dataset.p]=c.checked;store.set('pack',packs)});
+
+/* ---------- NEAR ME SHEET ---------- */
+const NEAR=[['Gas','gas station','car'],['Food','restaurants','food'],['Coffee','coffee','food'],['Restroom','rest stop','home'],['Pharmacy','pharmacy','home'],['Hotels','hotels','bed']];
+$('#sgrid').innerHTML=NEAR.map(([l,q,k])=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q+' near me')}">${svg(k)}${l}</a>`).join('');
+$('#fab').onclick=()=>$('#sheet').classList.add('open');
+$('#sheet .bd').onclick=()=>$('#sheet').classList.remove('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').classList.remove('open');closeLB()}if($('#lb').classList.contains('open')){if(e.key==='ArrowRight')lstep(1);if(e.key==='ArrowLeft')lstep(-1)}});
+
+/* ---------- SCROLL FX ---------- */
+const layers=[...document.querySelectorAll('.scene svg')];
+let ticking=false;
+if(!RM)addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=scrollY;if(y<900)layers.forEach(l=>l.style.transform=`translateY(${y*+l.dataset.depth}px)`);ticking=false})},{passive:true});
+const tabs=[...document.querySelectorAll('nav.tabs a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)tabs.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id||(e.target.id==='fun'&&a.dataset.s==='route')||((e.target.id==='passport'||e.target.id==='people')&&a.dataset.s==='days')))},{rootMargin:'-45% 0px -50% 0px'});
+['today','days','people','passport','route','fun','photos','info'].forEach(id=>io.observe(document.getElementById(id)));
+const rv=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>rv.observe(el));
+
+function renderWF(){$('#wf').innerHTML=[['all','Everyone','#16A6A6']].concat(Object.entries(PEOPLE).map(([k,[n,c]])=>[k,n,c])).map(([k,n,c])=>`<button class="${wfil===k?'on':''}" data-w="${k}" aria-pressed="${wfil===k}"><span style="background:${c}"></span>${n}</button>`).join('')}
+$('#wf').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;wfil=b.dataset.w;store.set('wfil',wfil);renderWF();renderDay()});
+
+/* ---------- PEOPLE ---------- */
+const PCARDS=[
+ {id:'mom',t:'Mom',s:'painter & classic GMC restorer',ic:'art',items:[
+  ['Fri Dec 4 · 5 PM','Downtown Gallery Walk','First Friday: new shows in the galleries, free',2],
+  ['Sat Dec 5','Crystal Bridges or the Museum of Automobiles','Art in the woods, or 50+ restored classics',3],
+  ['Sun Dec 6','Nelson-Atkins + KC Automotive Museum','The “Cars & art” Sunday plan',4,'d'],
+  ['Mon Dec 7 · 9 AM','Pick up the truck parts','Address to come. Leave trunk space!',5]]},
+ {id:'dad',t:'Dad',s:'morning walker & race-car fan',ic:'walk',items:[
+  ['Thu & Fri · 7:30 AM','Hot Springs Creek Greenway','Paved creekside path, quiet early',1],
+  ['Sun & Mon · 7:30 AM','Loose Park loop','About a mile, flat and paved, near the Plaza',4],
+  ['Sun Dec 6','KC Automotive Museum','Home of the “Kansas City Flash,” 1965 Le Mans winner',4,'d'],
+  ['Sat Dec 5','Museum of Automobiles','Antique racer and 50+ restored cars (detour)',3]]},
+ {id:'bray',t:'Brayden',s:'18, college freshman & vinyl digger',ic:'vinyl',items:[
+  ['Thu Dec 3 · 1 PM','Gangster Museum of America','Capone-era Hot Springs, perfect storm-day plan',1],
+  ['Sat Dec 5 · 6:30 PM','Joe’s Kansas City BBQ','Burnt ends in a gas station',3],
+  ['Sun Dec 6','WWI Museum or Negro Leagues Museum','Two of KC’s best museums',4,'a'],
+  ['Thu · Sat · Sun · Mon','A record store in every city','Hot Springs, Bentonville, Josey Records & Mills in KC',4,'a'],
+  ['All week','Road-trip bingo champion','Defend the title in the car',-1]]},
+ {id:'me',t:'Brooke',s:'photographer & stamp collector',ic:'camera',items:[
+  ['Thu Dec 3 · 9 AM','Fordyce Bathhouse','Three passport stamps and stained glass inside',1],
+  ['Fri Dec 4 · 9:30 AM','Hot Springs Mountain Tower','360° view from a 216-ft tower',2],
+  ['Fri & Sat nights','Garvan lights + Plaza lights','The two big light shows of the trip',2],
+  ['Sun Dec 6','Union Station & Nelson-Atkins Shuttlecocks','Grand hall, giant ornaments, giant shuttlecocks',4,'a']]}];
+const PIC={art:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5S14 15 15 15h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.3"/><circle cx="10" cy="7" r="1.3"/><circle cx="15" cy="7.5" r="1.3"/>'};
+function renderPeople(){
+ $('#ppl').innerHTML=PCARDS.map(p=>`<div class="person"><div class="ph2" style="background:${PEOPLE[p.id][1]}"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PIC[p.ic]||I[p.ic]}</svg></span><div><b>${p.t}</b><small>${p.s}</small></div></div>
+ <ul>${p.items.map(([w,n,d,day,pl])=>`<li><div><span class="stamp">${w}</span><b>${esc(n)}</b><small>${esc(d)}</small></div>${day>=0?`<button class="go" data-goday="${day}" data-who="${p.id}"${pl?` data-pl="${pl}"`:''}>See it ›</button>`:`<a class="go" href="#fun" style="text-decoration:none">Play ›</a>`}</li>`).join('')}</ul></div>`).join('');
+}
+$('#ppl').addEventListener('click',e=>{const b=e.target.closest('[data-goday]');if(!b)return;if(b.dataset.pl){plan=b.dataset.pl;store.set('plan',plan)}wfil=b.dataset.who;store.set('wfil',wfil);renderWF();go(+b.dataset.goday);renderDay();document.getElementById('days').scrollIntoView({behavior:RM?'auto':'smooth'})});
+
+/* ---------- ANNIVERSARY ---------- */
+const ANN='2026-12-06';
+function annivCard(inPanel){
+ const days=Math.round((Date.parse(ANN)-Date.parse(T.d))/864e5);
+ const when=days>1?`in ${days} days`:days===1?'tomorrow':days===0?'today!':'';
+ return `<div class="anniv"${inPanel?' style="margin:0 0 16px"':''}><span class="yrs">53</span><span class="hand">Happy anniversary, Mom &amp; Dad!</span>
+ <p>December 6 is their 53rd wedding anniversary${when&&days>=0?`, ${when}`:''}. That’s 19,358 days of marriage, and we get to celebrate it in Kansas City.</p>
+ <button data-hearts>${svg('heart',2.4)}Send love</button></div>`;
+}
+function hearts(btn){if(RM)return;const r=btn.getBoundingClientRect();for(let i=0;i<14;i++){const h=document.createElement('span');h.className='heartfx';h.textContent='♥';h.style.left=r.left+r.width/2+'px';h.style.top=r.top+'px';h.style.setProperty('--dx',(Math.random()-.5)*160+'px');h.style.animationDelay=i*60+'ms';h.style.color=['#D98276','#F7F2E9','#D6A34D','#80647D'][i%4];document.body.appendChild(h);setTimeout(()=>h.remove(),2000)}}
+function renderAnniv(){$('#anniv').innerHTML=T.d<=ANN?annivCard(false):''}
+$('#anniv').addEventListener('click',e=>{const b=e.target.closest('[data-hearts]');if(b)hearts(b)});
+
+/* ---------- WEATHER OUTLOOK ---------- */
+const WXO={dates:['2026-12-02','2026-12-03','2026-12-04','2026-12-05','2026-12-06'],hd:['Wed','Thu','Fri','Sat','Sun'],
+ rows:[{n:'Hot Springs',sub:'AR',url:'https://forecast.weather.gov/MapClick.php?lat=34.5037&lon=-93.0552',d:[['sun',68,45,'Sunny'],['storm',62,56,'Storms PM',1],['cloud',73,48,'Cloudy'],['cloud',71,61,'Partly sunny'],['rain',72,46,'Rain likely',1]],here:[0,1,2]},
+ {n:'Kansas City',sub:'MO',url:'https://forecast.weather.gov/MapClick.php?lat=39.0997&lon=-94.5786',d:[['cloud',63,53,'Partly sunny'],['rain',57,53,'Rain',1],['rain',62,46,'AM shower'],['cloud',59,50,'Late rain'],['rain',54,32,'Drizzle',1]],here:[3,4]}]};
+function renderWx(){
+ let h=`<h3>Weather outlook</h3><div class="wxg"><span></span>${WXO.hd.map((d,i)=>`<span class="hd"${WXO.dates[i]===T.d?' style="color:var(--coral)"':''}>${d}</span>`).join('')}`;
+ for(const r of WXO.rows){h+=`<a class="cty" href="${r.url}" target="_blank" rel="noopener" style="text-decoration:none">${r.n}<small>${r.sub} · live ↗</small></a>`+r.d.map(([i,hi,lo,t,bad],j)=>`<div class="wxc${r.here.includes(j)?' here':''}${bad?' bad':''}" title="${t}">${wxi(i,24)}<b>${hi}°</b>${lo}°<br><span style="color:var(--mute);font-size:10px">${t}</span></div>`).join('')}
+ h+=`</div><p class="wxnote">Outlined = where we’ll be. Forecast from Dec 1; the National Weather Service flagged Thursday’s Arkansas storms as possibly strong to severe. Tap a city for the live forecast.</p>`;
+ $('#wxt').innerHTML=h;
+}
+
+/* ---------- PASSPORT ---------- */
+const PP=[
+ {id:'hosp',n:'Hot Springs National Park',w:'Thu Dec 3 · must-do',s:'Fordyce Bathhouse front porch, 9–5: park, bathtub and Fordyce stamps',day:1},
+ {id:'fosm',n:'Fort Smith National Historic Site',w:'Sat Dec 5 · on the way',s:'Visitor center, Tue–Sat 9–5 in winter',day:3},
+ {id:'gwca',n:'George Washington Carver National Monument',w:'Sat Dec 5 · near Joplin',s:'Free, daily 9–5; I-49 exit 35',day:3},
+ {id:'hstr',n:'Harry S Truman National Historic Site',w:'Sun Dec 6 · Independence',s:'Open Wed–Sun only; “Truman & stamps” plan',day:4},
+ {id:'wicl',n:'Clinton Birthplace Home',w:'Mon Dec 7 · if home via Texarkana',s:'Hope, AR; listed as closed Wed–Thu',day:5}];
+let pps=store.get('pp',{});
+function renderPP(){
+ $('#pp').innerHTML=PP.map(p=>`<li><div><span class="when">${p.w}</span><b>${p.n}</b><small>${p.s}</small><button class="btn" style="margin-top:10px;min-height:36px;padding:6px 12px;font-size:13px" data-ppday="${p.day}">See in plan</button></div><button class="seal${pps[p.id]?' on':''}" data-pp="${p.id}" aria-pressed="${!!pps[p.id]}">${pps[p.id]?'STAMPED<br>'+esc(pps[p.id]):'Tap when stamped'}</button></li>`).join('');
+ const n=PP.filter(p=>pps[p.id]).length;$('#ppn').textContent=`${n} of ${PP.length} stamped`;$('#ppbar').style.width=n/PP.length*100+'%';
+}
+$('#pp').addEventListener('click',e=>{
+ const b=e.target.closest('[data-pp]');if(b){const id=b.dataset.pp;pps[id]=pps[id]?'':new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});if(!pps[id])delete pps[id];store.set('pp',pps);renderPP();return}
+ const d=e.target.closest('[data-ppday]');if(d){go(+d.dataset.ppday);document.getElementById('days').scrollIntoView({behavior:RM?'auto':'smooth'})}
+});
+
+/* ---------- STATIC SNAPSHOT (for previews that don't run scripts) ---------- */
+window.__buildStatic=()=>{
+ const mp=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+ const stop=x=>`<div class="s2"><span class="stamp">${esc(x.t)}${x.opt?' · optional':''}${x.must?' · MUST DO':''}</span><b>${esc(x.n)}${x.who&&x.who.length<4?' <span style="font-weight:500;color:var(--mute);font-size:13px">('+x.who.map(w=>PEOPLE[w][0]).join(', ')+')</span>':''}</b><p>${esc(x.p||'')}</p>${x.q?`<a href="${mp(x.q)}">Map &amp; photos ›</a>`:''}${x.tl?` · <span style="font-size:13px">${x.tl}</span>`:''}</div>`;
+ let h=`<div class="anniv" style="margin-top:14px"><span class="yrs">53</span><span class="hand">Happy anniversary, Mom &amp; Dad!</span><p>Sunday, December 6 is their 53rd wedding anniversary: 19,358 days of marriage.</p></div>`;
+ h+=`<div class="card" style="margin-top:14px"><h3>Weather outlook (as of Dec 1)</h3><table><tr><th></th>${WXO.hd.map(d=>`<th>${d}</th>`).join('')}</tr>${WXO.rows.map(r=>`<tr><td><b>${r.n}</b></td>${r.d.map(([i,hi,lo,t])=>`<td>${hi}°/${lo}°<br><span style="color:var(--mute)">${t}</span></td>`).join('')}</tr>`).join('')}</table><p class="wxnote">The National Weather Service flagged Thursday’s Arkansas storms as possibly strong to severe.</p></div>`;
+ h+=`<h2 style="margin-top:34px">The plan</h2>`;
+ for(const d of DAYS){
+  h+=`<div class="sd2"><div class="sh2"><b>${d.dow} ${d.md} · ${esc(d.title)}</b><span>${d.city}${d.wx?` · ${d.wx.hi}°/${d.wx.lo}° ${d.wx.t}`:''}</span></div><div class="sb2">`;
+  if(d.warn)h+=`<p class="alert" style="display:block">⚠ ${esc(d.warn)}</p>`;
+  if(d.tip)h+=`<p class="tip">${esc(d.tip)}</p>`;
+  if(d.plans){(d.pre||[]).forEach(x=>h+=stop(x));for(const [k,v] of Object.entries(d.plans)){h+=`<h4>Sunday option: ${v.label}</h4>`+v.stops.map(stop).join('')}}
+  else h+=d.stops.map(stop).join('');
+  h+=`</div></div>`;
+ }
+ h+=`<h2 style="margin-top:34px">Something for everyone</h2>`+PCARDS.map(p=>`<div class="card" style="margin-top:12px"><h3>${p.t} <span style="font-size:15px;color:var(--mute)">· ${p.s}</span></h3>${p.items.map(([w,n,d])=>`<div class="s2" style="padding:6px 0"><span class="stamp">${w}</span> <b style="display:inline">${esc(n)}</b> <span style="color:var(--mute);font-size:14px">— ${esc(d)}</span></div>`).join('')}</div>`).join('');
+ h+=`<h2 style="margin-top:34px">Park stamps</h2><div class="card" style="margin-top:12px">${PP.map(p=>`<div class="s2"><span class="stamp">${p.w}</span><b>${p.n}</b><p>${p.s}</p></div>`).join('')}</div>`;
+ h+=`<p class="fine">You’re seeing the read-only version. Open this page in a web browser for the interactive plan, map, bingo and photo wall.</p>`;
+ return h;
+};
+
+/* ---------- START ---------- */
+function setPhotos(a){PHOTOS=(Array.isArray(a)?a:[]).filter(p=>p&&typeof p.src==='string'&&(/^photos\/[\w.-]+$/.test(p.src)||/^data:image\/(jpeg|png|webp);base64,/.test(p.src)));renderPhotos();renderDay()}
+tick();setInterval(tick,1000);
+renderNow();renderChips();renderDay();renderMap();
+const startStep=before()?0:after()?6:[1,2,3,4,5,6][dayIdx];setStep(startStep,false);
+renderBingo();renderTodo();renderPack();renderAnniv();renderWx();renderPP();renderWF();renderPeople();setPhotos(EMBED_PHOTOS);
+setInterval(()=>{const o=T.d;T=nowCT();dayIdx=idxOf(T.d);renderNow();if(o!==T.d){renderChips();renderDay();renderAnniv();renderWx()}},60000);
+requestAnimationFrame(()=>centerChip('auto'));
+if(!EMBED_PHOTOS.length&&location.protocol.startsWith('http'))fetch('photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(setPhotos).catch(()=>{});
+}
+</script>
+</body>
+</html>
